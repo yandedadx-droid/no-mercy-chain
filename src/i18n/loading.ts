@@ -1,0 +1,31 @@
+export const loadingZh = {
+  'loading.eyebrow': 'UNO ／ 单人对战 Robot',
+  'loading.title': 'No Mercy',
+  'loading.edition': '连锁版',
+  'loading.status.preparing': '正在准备牌局…',
+  'loading.status.ready': '准备完成',
+  'loading.status.failed': '部分资源稍后加载',
+  'loading.continue': '按任意键开始',
+  'loading.pressAnyKey': '按任意键开始',
+  'loading.continueHint': '点击或按任意键继续',
+  'loading.skip': '跳过过场',
+  'loading.progress': '加载中 {percent}%',
+  'loading.progressLabel': '加载进度',
+  'loading.audioHint': '点击一次以开启声音',
+} as const;
+
+export const loadingEn = {
+  'loading.eyebrow': 'UNO / SINGLE-PLAYER VERSUS ROBOTS',
+  'loading.title': 'No Mercy',
+  'loading.edition': 'CHAIN EDITION',
+  'loading.status.preparing': 'Preparing the table…',
+  'loading.status.ready': 'Ready',
+  'loading.status.failed': 'Some assets will load later',
+  'loading.continue': 'Press Any Key',
+  'loading.pressAnyKey': 'Press Any Key',
+  'loading.continueHint': 'Click or press any key to continue',
+  'loading.skip': 'Skip intro',
+  'loading.progress': 'Loading {percent}%',
+  'loading.progressLabel': 'Loading progress',
+  'loading.audioHint': 'Click once to enable audio',
+} as const;

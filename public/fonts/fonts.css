@@ -1,0 +1,18 @@
+@font-face {
+  font-family: 'Smiley Sans';
+  src: url('./SmileySans-Oblique.subset.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Sans SC';
+  src: url('./NotoSansSC.subset.woff2') format('woff2-variations'), url('./NotoSansSC.subset.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --font-title: 'Smiley Sans', 'Noto Sans SC', system-ui, sans-serif;
+  --font-subtitle: 'Smiley Sans', 'Noto Sans SC', system-ui, sans-serif;
+  --font-body: 'Noto Sans SC', 'PingFang SC', system-ui, sans-serif;
+  --font-number: 'Smiley Sans', 'Noto Sans SC', system-ui, sans-serif;
+}
+.font-subtitle, h2, h3 { font-style: oblique 8deg; }

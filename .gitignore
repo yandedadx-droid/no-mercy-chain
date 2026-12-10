@@ -1,0 +1,39 @@
+# dependencies & builds
+node_modules/
+dist/
+dist-single/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# test output
+test-results/
+playwright-report/
+blob-report/
+
+# evidence: keep summaries, screenshots and metadata; drop bulky raw logs
+evidence/**/*.raw.log
+evidence/**/tmp/
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# e2e runs regenerate these screenshots; curated evidence lives in evidence/verify/<task>/
+evidence/screens/
+
+# T-022 AI training (local only): Python env, generated data, checkpoints
+tools/ai/.venv/
+tools/ai/data/
+tools/ai/runs/
+*.pt
+.pw-browsers/
+
+# Playwright bundled browsers (machine-local; task worktrees link them)
+.pw-browsers
+
+# local Python env for tools/audio
+.venv/

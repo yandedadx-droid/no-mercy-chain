@@ -1,0 +1,1490 @@
+{
+  "stations": [
+    {
+      "id": "event-horizon",
+      "name": "Event Horizon",
+      "description": "电影感极简：管风琴、钟表滴答、弦乐顿弓与谢泼德音调",
+      "descriptionEn": "Cinematic minimalism: pipe organ, ticking clocks, string spiccato and Shepard tones.",
+      "tracks": [
+        {
+          "title": "Docking Protocol",
+          "file": "audio/music/event-horizon/docking-protocol.m4a",
+          "seconds": 304.02,
+          "bpm": 72,
+          "key": "A minor",
+          "beatsPerBar": 4,
+          "layers": {
+            "pulse": "audio/music/event-horizon/docking-protocol.pulse.m4a"
+          },
+          "stingers": {
+            "major": {
+              "file": "audio/music/event-horizon/docking-protocol.major.m4a",
+              "seconds": 3.034,
+              "hitMs": 853
+            },
+            "minor": {
+              "file": "audio/music/event-horizon/docking-protocol.minor.m4a",
+              "seconds": 3.034,
+              "hitMs": 856
+            },
+            "power": {
+              "file": "audio/music/event-horizon/docking-protocol.power.m4a",
+              "seconds": 3.721,
+              "hitMs": 1542
+            }
+          }
+        },
+        {
+          "title": "Fission Clock",
+          "file": "audio/music/event-horizon/fission-clock.m4a",
+          "seconds": 304.02,
+          "bpm": 132,
+          "key": "D minor",
+          "beatsPerBar": 4,
+          "layers": {
+            "pulse": "audio/music/event-horizon/fission-clock.pulse.m4a"
+          },
+          "stingers": {
+            "major": {
+              "file": "audio/music/event-horizon/fission-clock.major.m4a",
+              "seconds": 2.656,
+              "hitMs": 471
+            },
+            "minor": {
+              "file": "audio/music/event-horizon/fission-clock.minor.m4a",
+              "seconds": 2.656,
+              "hitMs": 470
+            },
+            "power": {
+              "file": "audio/music/event-horizon/fission-clock.power.m4a",
+              "seconds": 3.017,
+              "hitMs": 983
+            }
+          }
+        },
+        {
+          "title": "Tesseract Lullaby",
+          "file": "audio/music/event-horizon/tesseract-lullaby.m4a",
+          "seconds": 304.02,
+          "bpm": 64,
+          "key": "C major",
+          "beatsPerBar": 4,
+          "layers": {
+            "pulse": "audio/music/event-horizon/tesseract-lullaby.pulse.m4a"
+          },
+          "stingers": {
+            "major": {
+              "file": "audio/music/event-horizon/tesseract-lullaby.major.m4a",
+              "seconds": 3.139,
+              "hitMs": 953
+            },
+            "minor": {
+              "file": "audio/music/event-horizon/tesseract-lullaby.minor.m4a",
+              "seconds": 3.139,
+              "hitMs": 971
+            },
+            "power": {
+              "file": "audio/music/event-horizon/tesseract-lullaby.power.m4a",
+              "seconds": 3.909,
+              "hitMs": 1728
+            }
+          }
+        }
+      ],
+      "seconds": 912.1
+    },
+    {
+      "id": "new-world-overdrive",
+      "name": "New World Overdrive",
+      "description": "德沃夏克《自新大陆》重编：玻璃、钢铁与工业打击乐",
+      "descriptionEn": "Dvořák's New World, rebuilt in glass, steel and industrial percussion.",
+      "tracks": [
+        {
+          "title": "Largo for Glass and Steel",
+          "file": "audio/music/new-world-overdrive/largo-for-glass-and-steel.m4a",
+          "seconds": 304.02,
+          "bpm": 56,
+          "key": "Db major",
+          "beatsPerBar": 4,
+          "layers": {
+            "pulse": "audio/music/new-world-overdrive/largo-for-glass-and-steel.pulse.m4a"
+          },
+          "stingers": {
+            "major": {
+              "file": "audio/music/new-world-overdrive/largo-for-glass-and-steel.major.m4a",
+              "seconds": 3.272,
+              "hitMs": 1129
+            },
+            "minor": {
+              "file": "audio/music/new-world-overdrive/largo-for-glass-and-steel.minor.m4a",
+              "seconds": 3.272,
+              "hitMs": 1118
+            },
+            "power": {
+              "file": "audio/music/new-world-overdrive/largo-for-glass-and-steel.power.m4a",
+              "seconds": 4.175,
+              "hitMs": 1980
+            }
+          }
+        },
+        {
+          "title": "Allegro Machine",
+          "file": "audio/music/new-world-overdrive/allegro-machine.m4a",
+          "seconds": 304.02,
+          "bpm": 128,
+          "key": "E minor",
+          "beatsPerBar": 4,
+          "layers": {
+            "pulse": "audio/music/new-world-overdrive/allegro-machine.pulse.m4a"
+          },
+          "stingers": {
+            "major": {
+              "file": "audio/music/new-world-overdrive/allegro-machine.major.m4a",
+              "seconds": 2.67,
+              "hitMs": 525
+            },
+            "minor": {
+              "file": "audio/music/new-world-overdrive/allegro-machine.minor.m4a",
+              "seconds": 2.67,
+              "hitMs": 476
+            },
+            "power": {
+              "file": "audio/music/new-world-overdrive/allegro-machine.power.m4a",
+              "seconds": 3.057,
+              "hitMs": 883
+            }
+          }
+        },
+        {
+          "title": "Coming Home Again",
+          "file": "audio/music/new-world-overdrive/coming-home-again.m4a",
+          "seconds": 304.02,
+          "bpm": 60,
+          "key": "Db major",
+          "beatsPerBar": 4,
+          "layers": {
+            "pulse": "audio/music/new-world-overdrive/coming-home-again.pulse.m4a"
+          },
+          "stingers": {
+            "major": {
+              "file": "audio/music/new-world-overdrive/coming-home-again.major.m4a",
+              "seconds": 3.201,
+              "hitMs": 1039
+            },
+            "minor": {
+              "file": "audio/music/new-world-overdrive/coming-home-again.minor.m4a",
+              "seconds": 3.201,
+              "hitMs": 1046
+            },
+            "power": {
+              "file": "audio/music/new-world-overdrive/coming-home-again.power.m4a",
+              "seconds": 4.03,
+              "hitMs": 1872
+            }
+          }
+        }
+      ],
+      "seconds": 912.1
+    },
+    {
+      "id": "high-noon-chain",
+      "name": "High Noon Chain",
+      "description": "意式西部：颤音吉他、口哨、安达卢西亚终止式",
+      "descriptionEn": "Spaghetti western: tremolo guitar, whistling and the Andalusian cadence.",
+      "tracks": [
+        {
+          "title": "The Last Card in Town",
+          "file": "audio/music/high-noon-chain/the-last-card-in-town.m4a",
+          "seconds": 304.02,
+          "bpm": 96,
+          "key": "A minor",
+          "beatsPerBar": 4,
+          "layers": {
+            "pulse": "audio/music/high-noon-chain/the-last-card-in-town.pulse.m4a"
+          },
+          "stingers": {
+            "major": {
+              "file": "audio/music/high-noon-chain/the-last-card-in-town.major.m4a",
+              "seconds": 2.826,
+              "hitMs": 665
+            },
+            "minor": {
+              "file": "audio/music/high-noon-chain/the-last-card-in-town.minor.m4a",
+              "seconds": 2.826,
+              "hitMs": 651
+            },
+            "power": {
+              "file": "audio/music/high-noon-chain/the-last-card-in-town.power.m4a",
+              "seconds": 3.334,
+              "hitMs": 1138
+            }
+          }
+        },
+        {
+          "title": "Duel at the Discard Pile",
+          "file": "audio/music/high-noon-chain/duel-at-the-discard-pile.m4a",
+          "seconds": 304.02,
+          "bpm": 76,
+          "key": "D minor",
+          "beatsPerBar": 4,
+          "layers": {
+            "pulse": "audio/music/high-noon-chain/duel-at-the-discard-pile.pulse.m4a"
+          },
+          "stingers": {
+            "major": {
+              "file": "audio/music/high-noon-chain/duel-at-the-discard-pile.major.m4a",
+              "seconds": 2.99,
+              "hitMs": 831
+            },
+            "minor": {
+              "file": "audio/music/high-noon-chain/duel-at-the-discard-pile.minor.m4a",
+              "seconds": 2.99,
+              "hitMs": 826
+            },
+            "power": {
+              "file": "audio/music/high-noon-chain/duel-at-the-discard-pile.power.m4a",
+              "seconds": 3.643,
+              "hitMs": 1447
+            }
+          }
+        },
+        {
+          "title": "Tumbleweed Shuffle",
+          "file": "audio/music/high-noon-chain/tumbleweed-shuffle.m4a",
+          "seconds": 304.02,
+          "bpm": 168,
+          "key": "E minor",
+          "beatsPerBar": 4,
+          "layers": {
+            "pulse": "audio/music/high-noon-chain/tumbleweed-shuffle.pulse.m4a"
+          },
+          "stingers": {
+            "major": {
+              "file": "audio/music/high-noon-chain/tumbleweed-shuffle.major.m4a",
+              "seconds": 2.558,
+              "hitMs": 393
+            },
+            "minor": {
+              "file": "audio/music/high-noon-chain/tumbleweed-shuffle.minor.m4a",
+              "seconds": 2.558,
+              "hitMs": 365
+            },
+            "power": {
+              "file": "audio/music/high-noon-chain/tumbleweed-shuffle.power.m4a",
+              "seconds": 2.848,
+              "hitMs": 652
+            }
+          }
+        }
+      ],
+      "seconds": 912.1
+    },
+    {
+      "id": "bund-after-dark",
+      "name": "Bund After Dark",
+      "description": "1930 年代上海爵士：单簧管、行进贝斯、刷鼓与唱片底噪",
+      "descriptionEn": "1930s Shanghai jazz: clarinet, walking bass, brushed drums and record crackle.",
+      "tracks": [
+        {
+          "title": "Peace Hotel Foxtrot",
+          "file": "audio/music/bund-after-dark/peace-hotel-foxtrot.m4a",
+          "seconds": 309.48,
+          "bpm": 132,
+          "key": "F major",
+          "beatsPerBar": 4,
+          "layers": {
+            "pulse": "audio/music/bund-after-dark/peace-hotel-foxtrot.pulse.m4a"
+          },
+          "stingers": {
+            "major": {
+              "file": "audio/music/bund-after-dark/peace-hotel-foxtrot.major.m4a",
+              "seconds": 2.656,
+              "hitMs": 467
+            },
+            "minor": {
+              "file": "audio/music/bund-after-dark/peace-hotel-foxtrot.minor.m4a",
+              "seconds": 2.656,
+              "hitMs": 466
+            },
+            "power": {
+              "file": "audio/music/bund-after-dark/peace-hotel-foxtrot.power.m4a",
+              "seconds": 3.023,
+              "hitMs": 828
+            }
+          }
+        },
+        {
+          "title": "Neon Over Nanjing Road",
+          "file": "audio/music/bund-after-dark/neon-over-nanjing-road.m4a",
+          "seconds": 304.02,
+          "bpm": 100,
+          "key": "D minor",
+          "beatsPerBar": 4,
+          "layers": {
+            "pulse": "audio/music/bund-after-dark/neon-over-nanjing-road.pulse.m4a"
+          },
+          "stingers": {
+            "major": {
+              "file": "audio/music/bund-after-dark/neon-over-nanjing-road.major.m4a",
+              "seconds": 2.801,
+              "hitMs": 608
+            },
+            "minor": {
+              "file": "audio/music/bund-after-dark/neon-over-nanjing-road.minor.m4a",
+              "seconds": 2.801,
+              "hitMs": 613
+            },
+            "power": {
+              "file": "audio/music/bund-after-dark/neon-over-nanjing-road.power.m4a",
+              "seconds": 3.298,
+              "hitMs": 1104
+            }
+          }
+        },
+        {
+          "title": "Midnight Ante",
+          "file": "audio/music/bund-after-dark/midnight-ante.m4a",
+          "seconds": 304.02,
+          "bpm": 68,
+          "key": "Bb major",
+          "beatsPerBar": 4,
+          "layers": {
+            "pulse": "audio/music/bund-after-dark/midnight-ante.pulse.m4a"
+          },
+          "stingers": {
+            "major": {
+              "file": "audio/music/bund-after-dark/midnight-ante.major.m4a",
+              "seconds": 3.083,
+              "hitMs": 890
+            },
+            "minor": {
+              "file": "audio/music/bund-after-dark/midnight-ante.minor.m4a",
+              "seconds": 3.083,
+              "hitMs": 892
+            },
+            "power": {
+              "file": "audio/music/bund-after-dark/midnight-ante.power.m4a",
+              "seconds": 3.802,
+              "hitMs": 1609
+            }
+          }
+        }
+      ],
+      "seconds": 917.5
+    },
+    {
+      "id": "neon-multiverse",
+      "name": "Neon Multiverse",
+      "description": "现代电子：合成器浪潮、鼓打贝斯、电子放克",
+      "descriptionEn": "Modern electronic: synthwave, drum & bass and electro-funk.",
+      "tracks": [
+        {
+          "title": "Leap of Faith",
+          "file": "audio/music/neon-multiverse/leap-of-faith.m4a",
+          "seconds": 304.02,
+          "bpm": 100,
+          "key": "F minor",
+          "beatsPerBar": 4,
+          "layers": {
+            "pulse": "audio/music/neon-multiverse/leap-of-faith.pulse.m4a"
+          },
+          "stingers": {
+            "major": {
+              "file": "audio/music/neon-multiverse/leap-of-faith.major.m4a",
+              "seconds": 2.801,
+              "hitMs": 614
+            },
+            "minor": {
+              "file": "audio/music/neon-multiverse/leap-of-faith.minor.m4a",
+              "seconds": 2.801,
+              "hitMs": 614
+            },
+            "power": {
+              "file": "audio/music/neon-multiverse/leap-of-faith.power.m4a",
+              "seconds": 3.311,
+              "hitMs": 1118
+            }
+          }
+        },
+        {
+          "title": "Hexagon Tunnel",
+          "file": "audio/music/neon-multiverse/hexagon-tunnel.m4a",
+          "seconds": 304.02,
+          "bpm": 172,
+          "key": "G minor",
+          "beatsPerBar": 4,
+          "layers": {
+            "pulse": "audio/music/neon-multiverse/hexagon-tunnel.pulse.m4a"
+          },
+          "stingers": {
+            "major": {
+              "file": "audio/music/neon-multiverse/hexagon-tunnel.major.m4a",
+              "seconds": 2.55,
+              "hitMs": 362
+            },
+            "minor": {
+              "file": "audio/music/neon-multiverse/hexagon-tunnel.minor.m4a",
+              "seconds": 2.55,
+              "hitMs": 364
+            },
+            "power": {
+              "file": "audio/music/neon-multiverse/hexagon-tunnel.power.m4a",
+              "seconds": 2.842,
+              "hitMs": 650
+            }
+          }
+        },
+        {
+          "title": "Spider Lines",
+          "file": "audio/music/neon-multiverse/spider-lines.m4a",
+          "seconds": 304.02,
+          "bpm": 112,
+          "key": "E dorian",
+          "beatsPerBar": 4,
+          "layers": {
+            "pulse": "audio/music/neon-multiverse/spider-lines.pulse.m4a"
+          },
+          "stingers": {
+            "major": {
+              "file": "audio/music/neon-multiverse/spider-lines.major.m4a",
+              "seconds": 2.737,
+              "hitMs": 550
+            },
+            "minor": {
+              "file": "audio/music/neon-multiverse/spider-lines.minor.m4a",
+              "seconds": 2.737,
+              "hitMs": 552
+            },
+            "power": {
+              "file": "audio/music/neon-multiverse/spider-lines.power.m4a",
+              "seconds": 3.178,
+              "hitMs": 985
+            }
+          }
+        }
+      ],
+      "seconds": 912.1
+    },
+    {
+      "id": "filter-disco",
+      "name": "Filter Disco",
+      "description": "法式滤波 house：从你提供的参考音乐切片采样，滤波扫频、侧链泵感、机器人声合成器（126 / 135 BPM，F 大调）",
+      "descriptionEn": "French filter house sampled from your reference mix: filter sweeps, sidechain pump and a robot-voice synth (126 / 135 BPM, F major).",
+      "tracks": [
+        {
+          "title": "Velvet Sidechain",
+          "file": "audio/music/filter-disco/velvet-sidechain.m4a",
+          "seconds": 304.97,
+          "bpm": 126.0,
+          "key": "F major",
+          "beatsPerBar": 4,
+          "layers": {
+            "pulse": "audio/music/filter-disco/velvet-sidechain.pulse.m4a"
+          },
+          "stingers": {
+            "major": {
+              "file": "audio/music/filter-disco/velvet-sidechain.major.m4a",
+              "seconds": 2.676,
+              "hitMs": 486
+            },
+            "minor": {
+              "file": "audio/music/filter-disco/velvet-sidechain.minor.m4a",
+              "seconds": 2.676,
+              "hitMs": 489
+            },
+            "power": {
+              "file": "audio/music/filter-disco/velvet-sidechain.power.m4a",
+              "seconds": 3.064,
+              "hitMs": 869
+            }
+          }
+        },
+        {
+          "title": "Third-Floor Shuffle",
+          "file": "audio/music/filter-disco/third-floor-shuffle.m4a",
+          "seconds": 304.23,
+          "bpm": 135.1,
+          "key": "F major",
+          "beatsPerBar": 4,
+          "layers": {
+            "pulse": "audio/music/filter-disco/third-floor-shuffle.pulse.m4a"
+          },
+          "stingers": {
+            "major": {
+              "file": "audio/music/filter-disco/third-floor-shuffle.major.m4a",
+              "seconds": 2.644,
+              "hitMs": 454
+            },
+            "minor": {
+              "file": "audio/music/filter-disco/third-floor-shuffle.minor.m4a",
+              "seconds": 2.644,
+              "hitMs": 452
+            },
+            "power": {
+              "file": "audio/music/filter-disco/third-floor-shuffle.power.m4a",
+              "seconds": 3.001,
+              "hitMs": 808
+            }
+          }
+        },
+        {
+          "title": "Vocoder Boulevard",
+          "file": "audio/music/filter-disco/vocoder-boulevard.m4a",
+          "seconds": 304.67,
+          "bpm": 134.9,
+          "key": "F major",
+          "beatsPerBar": 4,
+          "layers": {
+            "pulse": "audio/music/filter-disco/vocoder-boulevard.pulse.m4a"
+          },
+          "stingers": {
+            "major": {
+              "file": "audio/music/filter-disco/vocoder-boulevard.major.m4a",
+              "seconds": 2.645,
+              "hitMs": 455
+            },
+            "minor": {
+              "file": "audio/music/filter-disco/vocoder-boulevard.minor.m4a",
+              "seconds": 2.645,
+              "hitMs": 452
+            },
+            "power": {
+              "file": "audio/music/filter-disco/vocoder-boulevard.power.m4a",
+              "seconds": 3.008,
+              "hitMs": 814
+            }
+          }
+        }
+      ],
+      "seconds": 913.9
+    },
+    {
+      "id": "wild-card-party",
+      "name": "Wild Card Party",
+      "description": "欢乐派对：斯卡铜管、桑巴、芯片放克、摇摆大乐队，112–124 BPM，全部大调，节拍对齐出牌节奏",
+      "descriptionEn": "Party time: ska brass, samba, chiptune funk and swing big band, 112-124 BPM, all major keys, locked to the pace of play.",
+      "tracks": [
+        {
+          "title": "Plus Four Parade",
+          "file": "audio/music/wild-card-party/plus-four-parade.m4a",
+          "seconds": 220.01,
+          "bpm": 120,
+          "key": "Bb major",
+          "beatsPerBar": 4,
+          "layers": {
+            "pulse": "audio/music/wild-card-party/plus-four-parade.pulse.m4a"
+          },
+          "stingers": {
+            "major": {
+              "file": "audio/music/wild-card-party/plus-four-parade.major.m4a",
+              "seconds": 2.701,
+              "hitMs": 537
+            },
+            "minor": {
+              "file": "audio/music/wild-card-party/plus-four-parade.minor.m4a",
+              "seconds": 2.701,
+              "hitMs": 542
+            },
+            "power": {
+              "file": "audio/music/wild-card-party/plus-four-parade.power.m4a",
+              "seconds": 3.109,
+              "hitMs": 916
+            }
+          }
+        },
+        {
+          "title": "Color Swap Samba",
+          "file": "audio/music/wild-card-party/color-swap-samba.m4a",
+          "seconds": 202.64,
+          "bpm": 116,
+          "key": "G major",
+          "beatsPerBar": 4,
+          "layers": {
+            "pulse": "audio/music/wild-card-party/color-swap-samba.pulse.m4a"
+          },
+          "stingers": {
+            "major": {
+              "file": "audio/music/wild-card-party/color-swap-samba.major.m4a",
+              "seconds": 2.718,
+              "hitMs": 537
+            },
+            "minor": {
+              "file": "audio/music/wild-card-party/color-swap-samba.minor.m4a",
+              "seconds": 2.718,
+              "hitMs": 561
+            },
+            "power": {
+              "file": "audio/music/wild-card-party/color-swap-samba.power.m4a",
+              "seconds": 3.154,
+              "hitMs": 974
+            }
+          }
+        },
+        {
+          "title": "Lucky Draw Funk",
+          "file": "audio/music/wild-card-party/lucky-draw-funk.m4a",
+          "seconds": 209.72,
+          "bpm": 112,
+          "key": "E mixolydian",
+          "beatsPerBar": 4,
+          "layers": {
+            "pulse": "audio/music/wild-card-party/lucky-draw-funk.pulse.m4a"
+          },
+          "stingers": {
+            "major": {
+              "file": "audio/music/wild-card-party/lucky-draw-funk.major.m4a",
+              "seconds": 2.737,
+              "hitMs": 575
+            },
+            "minor": {
+              "file": "audio/music/wild-card-party/lucky-draw-funk.minor.m4a",
+              "seconds": 2.737,
+              "hitMs": 564
+            },
+            "power": {
+              "file": "audio/music/wild-card-party/lucky-draw-funk.power.m4a",
+              "seconds": 3.177,
+              "hitMs": 1039
+            }
+          }
+        },
+        {
+          "title": "One More Round",
+          "file": "audio/music/wild-card-party/one-more-round.m4a",
+          "seconds": 191.75,
+          "bpm": 124,
+          "key": "F major",
+          "beatsPerBar": 4,
+          "layers": {
+            "pulse": "audio/music/wild-card-party/one-more-round.pulse.m4a"
+          },
+          "stingers": {
+            "major": {
+              "file": "audio/music/wild-card-party/one-more-round.major.m4a",
+              "seconds": 2.685,
+              "hitMs": 530
+            },
+            "minor": {
+              "file": "audio/music/wild-card-party/one-more-round.minor.m4a",
+              "seconds": 2.685,
+              "hitMs": 564
+            },
+            "power": {
+              "file": "audio/music/wild-card-party/one-more-round.power.m4a",
+              "seconds": 3.071,
+              "hitMs": 896
+            }
+          }
+        }
+      ],
+      "seconds": 824.1
+    }
+  ],
+  "sfx": {
+    "alloy": {
+      "ui.click": {
+        "file": "audio/sfx/alloy/ui.click.m4a",
+        "seconds": 0.38,
+        "hitMs": 5
+      },
+      "ui.confirm": {
+        "file": "audio/sfx/alloy/ui.confirm.m4a",
+        "seconds": 0.86,
+        "hitMs": 63
+      },
+      "ui.cancel": {
+        "file": "audio/sfx/alloy/ui.cancel.m4a",
+        "seconds": 0.7,
+        "hitMs": 52
+      },
+      "ui.hover": {
+        "file": "audio/sfx/alloy/ui.hover.m4a",
+        "seconds": 0.29,
+        "hitMs": 4
+      },
+      "card.draw": {
+        "file": "audio/sfx/alloy/card.draw.m4a",
+        "seconds": 0.217,
+        "hitMs": 180
+      },
+      "card.play": {
+        "file": "audio/sfx/alloy/card.play.m4a",
+        "seconds": 0.96,
+        "hitMs": 4
+      },
+      "card.carry": {
+        "file": "audio/sfx/alloy/card.carry.m4a",
+        "seconds": 1.2,
+        "hitMs": 93
+      },
+      "card.shuffle": {
+        "file": "audio/sfx/alloy/card.shuffle.m4a",
+        "seconds": 0.75,
+        "hitMs": 117
+      },
+      "card.discard": {
+        "file": "audio/sfx/alloy/card.discard.m4a",
+        "seconds": 0.178,
+        "hitMs": 141
+      },
+      "chain.start": {
+        "file": "audio/sfx/alloy/chain.start.m4a",
+        "seconds": 1.819,
+        "hitMs": 422
+      },
+      "chain.plus": {
+        "file": "audio/sfx/alloy/chain.plus.m4a",
+        "seconds": 0.97,
+        "hitMs": 4
+      },
+      "chain.pass": {
+        "file": "audio/sfx/alloy/chain.pass.m4a",
+        "seconds": 0.851,
+        "hitMs": 163
+      },
+      "chain.counter": {
+        "file": "audio/sfx/alloy/chain.counter.m4a",
+        "seconds": 0.875,
+        "hitMs": 5
+      },
+      "chain.parry": {
+        "file": "audio/sfx/alloy/chain.parry.m4a",
+        "seconds": 1.48,
+        "hitMs": 4
+      },
+      "chain.dodge": {
+        "file": "audio/sfx/alloy/chain.dodge.m4a",
+        "seconds": 0.198,
+        "hitMs": 59
+      },
+      "chain.lock": {
+        "file": "audio/sfx/alloy/chain.lock.m4a",
+        "seconds": 2.12,
+        "hitMs": 124
+      },
+      "chain.verdict": {
+        "file": "audio/sfx/alloy/chain.verdict.m4a",
+        "seconds": 2.77,
+        "hitMs": 1240
+      },
+      "chain.flip": {
+        "file": "audio/sfx/alloy/chain.flip.m4a",
+        "seconds": 0.089,
+        "hitMs": 52
+      },
+      "chain.take": {
+        "file": "audio/sfx/alloy/chain.take.m4a",
+        "seconds": 1.72,
+        "hitMs": 26
+      },
+      "kill.warning": {
+        "file": "audio/sfx/alloy/kill.warning.m4a",
+        "seconds": 0.8,
+        "hitMs": 502
+      },
+      "kill.moment": {
+        "file": "audio/sfx/alloy/kill.moment.m4a",
+        "seconds": 4.238,
+        "hitMs": 460
+      },
+      "kill.eye": {
+        "file": "audio/sfx/alloy/kill.eye.m4a",
+        "seconds": 3.9,
+        "hitMs": 1005
+      },
+      "kill.laststand": {
+        "file": "audio/sfx/alloy/kill.laststand.m4a",
+        "seconds": 3.255,
+        "hitMs": 694
+      },
+      "kill.backlash": {
+        "file": "audio/sfx/alloy/kill.backlash.m4a",
+        "seconds": 2.492,
+        "hitMs": 512
+      },
+      "kill.eliminated": {
+        "file": "audio/sfx/alloy/kill.eliminated.m4a",
+        "seconds": 3.2,
+        "hitMs": 9
+      },
+      "killline.drop": {
+        "file": "audio/sfx/alloy/killline.drop.m4a",
+        "seconds": 2.049,
+        "hitMs": 654
+      },
+      "coin.mercy": {
+        "file": "audio/sfx/alloy/coin.mercy.m4a",
+        "seconds": 2.0,
+        "hitMs": 164
+      },
+      "coin.malice": {
+        "file": "audio/sfx/alloy/coin.malice.m4a",
+        "seconds": 1.87,
+        "hitMs": 54
+      },
+      "coin.payout": {
+        "file": "audio/sfx/alloy/coin.payout.m4a",
+        "seconds": 1.44,
+        "hitMs": 288
+      },
+      "number.duel": {
+        "file": "audio/sfx/alloy/number.duel.m4a",
+        "seconds": 2.196,
+        "hitMs": 521
+      },
+      "number.reveal": {
+        "file": "audio/sfx/alloy/number.reveal.m4a",
+        "seconds": 2.2,
+        "hitMs": 653
+      },
+      "number.swap": {
+        "file": "audio/sfx/alloy/number.swap.m4a",
+        "seconds": 0.53,
+        "hitMs": 261
+      },
+      "number.shuffle": {
+        "file": "audio/sfx/alloy/number.shuffle.m4a",
+        "seconds": 2.55,
+        "hitMs": 1152
+      },
+      "turn.yours": {
+        "file": "audio/sfx/alloy/turn.yours.m4a",
+        "seconds": 1.37,
+        "hitMs": 123
+      },
+      "uno.call": {
+        "file": "audio/sfx/alloy/uno.call.m4a",
+        "seconds": 1.41,
+        "hitMs": 164
+      },
+      "game.victory": {
+        "file": "audio/sfx/alloy/game.victory.m4a",
+        "seconds": 3.199,
+        "hitMs": 643
+      },
+      "game.defeat": {
+        "file": "audio/sfx/alloy/game.defeat.m4a",
+        "seconds": 3.499,
+        "hitMs": 355
+      },
+      "card.play.alt": {
+        "file": "audio/sfx/alloy/card.play.alt.m4a",
+        "seconds": 1.22,
+        "hitMs": 4
+      },
+      "chain.plus.alt": {
+        "file": "audio/sfx/alloy/chain.plus.alt.m4a",
+        "seconds": 1.12,
+        "hitMs": 4
+      },
+      "egg.combo": {
+        "file": "audio/sfx/alloy/egg.combo.m4a",
+        "seconds": 1.61,
+        "hitMs": 243
+      },
+      "egg.overkill": {
+        "file": "audio/sfx/alloy/egg.overkill.m4a",
+        "seconds": 4.296,
+        "hitMs": 511
+      },
+      "egg.revenge": {
+        "file": "audio/sfx/alloy/egg.revenge.m4a",
+        "seconds": 2.42,
+        "hitMs": 1004
+      },
+      "egg.photofinish": {
+        "file": "audio/sfx/alloy/egg.photofinish.m4a",
+        "seconds": 2.61,
+        "hitMs": 4
+      }
+    },
+    "glass": {
+      "ui.click": {
+        "file": "audio/sfx/glass/ui.click.m4a",
+        "seconds": 0.54,
+        "hitMs": 4
+      },
+      "ui.confirm": {
+        "file": "audio/sfx/glass/ui.confirm.m4a",
+        "seconds": 1.472,
+        "hitMs": 562
+      },
+      "ui.cancel": {
+        "file": "audio/sfx/glass/ui.cancel.m4a",
+        "seconds": 1.347,
+        "hitMs": 88
+      },
+      "ui.hover": {
+        "file": "audio/sfx/glass/ui.hover.m4a",
+        "seconds": 0.42,
+        "hitMs": 5
+      },
+      "card.draw": {
+        "file": "audio/sfx/glass/card.draw.m4a",
+        "seconds": 0.977,
+        "hitMs": 99
+      },
+      "card.play": {
+        "file": "audio/sfx/glass/card.play.m4a",
+        "seconds": 1.399,
+        "hitMs": 3
+      },
+      "card.carry": {
+        "file": "audio/sfx/glass/card.carry.m4a",
+        "seconds": 1.575,
+        "hitMs": 93
+      },
+      "card.shuffle": {
+        "file": "audio/sfx/glass/card.shuffle.m4a",
+        "seconds": 1.62,
+        "hitMs": 492
+      },
+      "card.discard": {
+        "file": "audio/sfx/glass/card.discard.m4a",
+        "seconds": 1.017,
+        "hitMs": 120
+      },
+      "chain.start": {
+        "file": "audio/sfx/glass/chain.start.m4a",
+        "seconds": 1.949,
+        "hitMs": 454
+      },
+      "chain.plus": {
+        "file": "audio/sfx/glass/chain.plus.m4a",
+        "seconds": 1.684,
+        "hitMs": 20
+      },
+      "chain.pass": {
+        "file": "audio/sfx/glass/chain.pass.m4a",
+        "seconds": 1.455,
+        "hitMs": 326
+      },
+      "chain.counter": {
+        "file": "audio/sfx/glass/chain.counter.m4a",
+        "seconds": 1.426,
+        "hitMs": 317
+      },
+      "chain.parry": {
+        "file": "audio/sfx/glass/chain.parry.m4a",
+        "seconds": 1.701,
+        "hitMs": 22
+      },
+      "chain.dodge": {
+        "file": "audio/sfx/glass/chain.dodge.m4a",
+        "seconds": 0.92,
+        "hitMs": 151
+      },
+      "chain.lock": {
+        "file": "audio/sfx/glass/chain.lock.m4a",
+        "seconds": 2.652,
+        "hitMs": 126
+      },
+      "chain.verdict": {
+        "file": "audio/sfx/glass/chain.verdict.m4a",
+        "seconds": 2.94,
+        "hitMs": 1204
+      },
+      "chain.flip": {
+        "file": "audio/sfx/glass/chain.flip.m4a",
+        "seconds": 0.519,
+        "hitMs": 42
+      },
+      "chain.take": {
+        "file": "audio/sfx/glass/chain.take.m4a",
+        "seconds": 2.454,
+        "hitMs": 263
+      },
+      "kill.warning": {
+        "file": "audio/sfx/glass/kill.warning.m4a",
+        "seconds": 1.25,
+        "hitMs": 810
+      },
+      "kill.moment": {
+        "file": "audio/sfx/glass/kill.moment.m4a",
+        "seconds": 3.498,
+        "hitMs": 166
+      },
+      "kill.eye": {
+        "file": "audio/sfx/glass/kill.eye.m4a",
+        "seconds": 3.18,
+        "hitMs": 248
+      },
+      "kill.laststand": {
+        "file": "audio/sfx/glass/kill.laststand.m4a",
+        "seconds": 2.9,
+        "hitMs": 906
+      },
+      "kill.backlash": {
+        "file": "audio/sfx/glass/kill.backlash.m4a",
+        "seconds": 1.601,
+        "hitMs": 1553
+      },
+      "kill.eliminated": {
+        "file": "audio/sfx/glass/kill.eliminated.m4a",
+        "seconds": 2.178,
+        "hitMs": 235
+      },
+      "killline.drop": {
+        "file": "audio/sfx/glass/killline.drop.m4a",
+        "seconds": 0.8,
+        "hitMs": 165
+      },
+      "coin.mercy": {
+        "file": "audio/sfx/glass/coin.mercy.m4a",
+        "seconds": 2.13,
+        "hitMs": 153
+      },
+      "coin.malice": {
+        "file": "audio/sfx/glass/coin.malice.m4a",
+        "seconds": 2.514,
+        "hitMs": 97
+      },
+      "coin.payout": {
+        "file": "audio/sfx/glass/coin.payout.m4a",
+        "seconds": 2.32,
+        "hitMs": 447
+      },
+      "number.duel": {
+        "file": "audio/sfx/glass/number.duel.m4a",
+        "seconds": 1.15,
+        "hitMs": 202
+      },
+      "number.reveal": {
+        "file": "audio/sfx/glass/number.reveal.m4a",
+        "seconds": 2.22,
+        "hitMs": 59
+      },
+      "number.swap": {
+        "file": "audio/sfx/glass/number.swap.m4a",
+        "seconds": 1.491,
+        "hitMs": 329
+      },
+      "number.shuffle": {
+        "file": "audio/sfx/glass/number.shuffle.m4a",
+        "seconds": 2.063,
+        "hitMs": 681
+      },
+      "turn.yours": {
+        "file": "audio/sfx/glass/turn.yours.m4a",
+        "seconds": 1.694,
+        "hitMs": 127
+      },
+      "uno.call": {
+        "file": "audio/sfx/glass/uno.call.m4a",
+        "seconds": 0.91,
+        "hitMs": 253
+      },
+      "game.victory": {
+        "file": "audio/sfx/glass/game.victory.m4a",
+        "seconds": 4.159,
+        "hitMs": 649
+      },
+      "game.defeat": {
+        "file": "audio/sfx/glass/game.defeat.m4a",
+        "seconds": 4.705,
+        "hitMs": 1266
+      },
+      "card.play.alt": {
+        "file": "audio/sfx/glass/card.play.alt.m4a",
+        "seconds": 2.1,
+        "hitMs": 4
+      },
+      "chain.plus.alt": {
+        "file": "audio/sfx/glass/chain.plus.alt.m4a",
+        "seconds": 1.44,
+        "hitMs": 465
+      },
+      "egg.combo": {
+        "file": "audio/sfx/glass/egg.combo.m4a",
+        "seconds": 2.6,
+        "hitMs": 365
+      },
+      "egg.overkill": {
+        "file": "audio/sfx/glass/egg.overkill.m4a",
+        "seconds": 4.021,
+        "hitMs": 344
+      },
+      "egg.revenge": {
+        "file": "audio/sfx/glass/egg.revenge.m4a",
+        "seconds": 1.784,
+        "hitMs": 193
+      },
+      "egg.photofinish": {
+        "file": "audio/sfx/glass/egg.photofinish.m4a",
+        "seconds": 3.568,
+        "hitMs": 9
+      }
+    }
+  },
+  "voice": {
+    "alloy": {
+      "vo.chain": {
+        "file": "audio/voice/alloy/vo.chain.m4a",
+        "text": "Chain!",
+        "seconds": 0.957,
+        "hitMs": 75
+      },
+      "vo.plus2": {
+        "file": "audio/voice/alloy/vo.plus2.m4a",
+        "text": "Plus two!",
+        "seconds": 1.215,
+        "hitMs": 377
+      },
+      "vo.plus4": {
+        "file": "audio/voice/alloy/vo.plus4.m4a",
+        "text": "Plus four!",
+        "seconds": 1.266,
+        "hitMs": 566
+      },
+      "vo.plus6": {
+        "file": "audio/voice/alloy/vo.plus6.m4a",
+        "text": "Plus six!",
+        "seconds": 1.258,
+        "hitMs": 341
+      },
+      "vo.plus10": {
+        "file": "audio/voice/alloy/vo.plus10.m4a",
+        "text": "Plus ten!",
+        "seconds": 1.16,
+        "hitMs": 260
+      },
+      "vo.counter": {
+        "file": "audio/voice/alloy/vo.counter.m4a",
+        "text": "Counter!",
+        "seconds": 1.239,
+        "hitMs": 577
+      },
+      "vo.parry": {
+        "file": "audio/voice/alloy/vo.parry.m4a",
+        "text": "Parry!",
+        "seconds": 0.926,
+        "hitMs": 160
+      },
+      "vo.dodge": {
+        "file": "audio/voice/alloy/vo.dodge.m4a",
+        "text": "Dodge!",
+        "seconds": 0.984,
+        "hitMs": 17
+      },
+      "vo.lock": {
+        "file": "audio/voice/alloy/vo.lock.m4a",
+        "text": "Locked!",
+        "seconds": 0.979,
+        "hitMs": 38
+      },
+      "vo.verdict": {
+        "file": "audio/voice/alloy/vo.verdict.m4a",
+        "text": "Verdict!",
+        "seconds": 1.004,
+        "hitMs": 206
+      },
+      "vo.take": {
+        "file": "audio/voice/alloy/vo.take.m4a",
+        "text": "Take it!",
+        "seconds": 1.172,
+        "hitMs": 374
+      },
+      "vo.killmoment": {
+        "file": "audio/voice/alloy/vo.killmoment.m4a",
+        "text": "Kill moment!",
+        "seconds": 1.136,
+        "hitMs": 49
+      },
+      "vo.deatheye": {
+        "file": "audio/voice/alloy/vo.deatheye.m4a",
+        "text": "Death Eye!",
+        "seconds": 1.175,
+        "hitMs": 472
+      },
+      "vo.laststand": {
+        "file": "audio/voice/alloy/vo.laststand.m4a",
+        "text": "Last Stand!",
+        "seconds": 1.243,
+        "hitMs": 361
+      },
+      "vo.eliminated": {
+        "file": "audio/voice/alloy/vo.eliminated.m4a",
+        "text": "Eliminated!",
+        "seconds": 1.131,
+        "hitMs": 419
+      },
+      "vo.uno": {
+        "file": "audio/voice/alloy/vo.uno.m4a",
+        "text": "Uno!",
+        "seconds": 0.945,
+        "hitMs": 199
+      },
+      "vo.mercy": {
+        "file": "audio/voice/alloy/vo.mercy.m4a",
+        "text": "Mercy!",
+        "seconds": 1.098,
+        "hitMs": 356
+      },
+      "vo.malice": {
+        "file": "audio/voice/alloy/vo.malice.m4a",
+        "text": "Malice!",
+        "seconds": 0.987,
+        "hitMs": 208
+      },
+      "vo.duel": {
+        "file": "audio/voice/alloy/vo.duel.m4a",
+        "text": "Duel!",
+        "seconds": 0.92,
+        "hitMs": 153
+      },
+      "vo.swap": {
+        "file": "audio/voice/alloy/vo.swap.m4a",
+        "text": "Swap!",
+        "seconds": 1.003,
+        "hitMs": 259
+      },
+      "vo.bigshuffle": {
+        "file": "audio/voice/alloy/vo.bigshuffle.m4a",
+        "text": "Big shuffle!",
+        "seconds": 1.286,
+        "hitMs": 581
+      },
+      "vo.victory": {
+        "file": "audio/voice/alloy/vo.victory.m4a",
+        "text": "Victory!",
+        "seconds": 1.051,
+        "hitMs": 355
+      },
+      "vo.defeat": {
+        "file": "audio/voice/alloy/vo.defeat.m4a",
+        "text": "Defeat!",
+        "seconds": 1.097,
+        "hitMs": 18
+      },
+      "vo.yourturn": {
+        "file": "audio/voice/alloy/vo.yourturn.m4a",
+        "text": "Your turn!",
+        "seconds": 1.215,
+        "hitMs": 515
+      },
+      "vo.power": {
+        "file": "audio/voice/alloy/vo.power.m4a",
+        "text": "Power card!",
+        "seconds": 1.304,
+        "hitMs": 586
+      },
+      "vo.overkill": {
+        "file": "audio/voice/alloy/vo.overkill.m4a",
+        "text": "Overkill!",
+        "seconds": 1.276,
+        "hitMs": 593
+      },
+      "vo.revenge": {
+        "file": "audio/voice/alloy/vo.revenge.m4a",
+        "text": "Sweet revenge!",
+        "seconds": 1.201,
+        "hitMs": 381
+      },
+      "vo.combo": {
+        "file": "audio/voice/alloy/vo.combo.m4a",
+        "text": "Combo!",
+        "seconds": 1.048,
+        "hitMs": 273
+      },
+      "vo.photofinish": {
+        "file": "audio/voice/alloy/vo.photofinish.m4a",
+        "text": "Photo finish!",
+        "seconds": 1.389,
+        "hitMs": 17
+      }
+    },
+    "glass": {
+      "vo.chain": {
+        "file": "audio/voice/glass/vo.chain.m4a",
+        "text": "Chain!",
+        "seconds": 1.605,
+        "hitMs": 130
+      },
+      "vo.plus2": {
+        "file": "audio/voice/glass/vo.plus2.m4a",
+        "text": "Plus two!",
+        "seconds": 1.753,
+        "hitMs": 359
+      },
+      "vo.plus4": {
+        "file": "audio/voice/glass/vo.plus4.m4a",
+        "text": "Plus four!",
+        "seconds": 1.717,
+        "hitMs": 68
+      },
+      "vo.plus6": {
+        "file": "audio/voice/glass/vo.plus6.m4a",
+        "text": "Plus six!",
+        "seconds": 1.961,
+        "hitMs": 328
+      },
+      "vo.plus10": {
+        "file": "audio/voice/glass/vo.plus10.m4a",
+        "text": "Plus ten!",
+        "seconds": 1.75,
+        "hitMs": 460
+      },
+      "vo.counter": {
+        "file": "audio/voice/glass/vo.counter.m4a",
+        "text": "Counter!",
+        "seconds": 1.864,
+        "hitMs": 93
+      },
+      "vo.parry": {
+        "file": "audio/voice/glass/vo.parry.m4a",
+        "text": "Parry!",
+        "seconds": 1.648,
+        "hitMs": 66
+      },
+      "vo.dodge": {
+        "file": "audio/voice/glass/vo.dodge.m4a",
+        "text": "Dodge!",
+        "seconds": 1.95,
+        "hitMs": 89
+      },
+      "vo.lock": {
+        "file": "audio/voice/glass/vo.lock.m4a",
+        "text": "Locked!",
+        "seconds": 1.652,
+        "hitMs": 134
+      },
+      "vo.verdict": {
+        "file": "audio/voice/glass/vo.verdict.m4a",
+        "text": "Verdict!",
+        "seconds": 1.985,
+        "hitMs": 101
+      },
+      "vo.take": {
+        "file": "audio/voice/glass/vo.take.m4a",
+        "text": "Take it!",
+        "seconds": 1.83,
+        "hitMs": 284
+      },
+      "vo.killmoment": {
+        "file": "audio/voice/glass/vo.killmoment.m4a",
+        "text": "Kill moment!",
+        "seconds": 1.896,
+        "hitMs": 291
+      },
+      "vo.deatheye": {
+        "file": "audio/voice/glass/vo.deatheye.m4a",
+        "text": "Death Eye!",
+        "seconds": 1.75,
+        "hitMs": 65
+      },
+      "vo.laststand": {
+        "file": "audio/voice/glass/vo.laststand.m4a",
+        "text": "Last Stand!",
+        "seconds": 1.941,
+        "hitMs": 419
+      },
+      "vo.eliminated": {
+        "file": "audio/voice/glass/vo.eliminated.m4a",
+        "text": "Eliminated!",
+        "seconds": 2.14,
+        "hitMs": 14
+      },
+      "vo.uno": {
+        "file": "audio/voice/glass/vo.uno.m4a",
+        "text": "Uno!",
+        "seconds": 1.662,
+        "hitMs": 413
+      },
+      "vo.mercy": {
+        "file": "audio/voice/glass/vo.mercy.m4a",
+        "text": "Mercy!",
+        "seconds": 1.761,
+        "hitMs": 78
+      },
+      "vo.malice": {
+        "file": "audio/voice/glass/vo.malice.m4a",
+        "text": "Malice!",
+        "seconds": 1.74,
+        "hitMs": 93
+      },
+      "vo.duel": {
+        "file": "audio/voice/glass/vo.duel.m4a",
+        "text": "Duel!",
+        "seconds": 1.658,
+        "hitMs": 317
+      },
+      "vo.swap": {
+        "file": "audio/voice/glass/vo.swap.m4a",
+        "text": "Swap!",
+        "seconds": 1.642,
+        "hitMs": 365
+      },
+      "vo.bigshuffle": {
+        "file": "audio/voice/glass/vo.bigshuffle.m4a",
+        "text": "Big shuffle!",
+        "seconds": 1.954,
+        "hitMs": 37
+      },
+      "vo.victory": {
+        "file": "audio/voice/glass/vo.victory.m4a",
+        "text": "Victory!",
+        "seconds": 1.736,
+        "hitMs": 101
+      },
+      "vo.defeat": {
+        "file": "audio/voice/glass/vo.defeat.m4a",
+        "text": "Defeat!",
+        "seconds": 1.825,
+        "hitMs": 199
+      },
+      "vo.yourturn": {
+        "file": "audio/voice/glass/vo.yourturn.m4a",
+        "text": "Your turn!",
+        "seconds": 1.806,
+        "hitMs": 321
+      },
+      "vo.power": {
+        "file": "audio/voice/glass/vo.power.m4a",
+        "text": "Power card!",
+        "seconds": 2.105,
+        "hitMs": 67
+      },
+      "vo.overkill": {
+        "file": "audio/voice/glass/vo.overkill.m4a",
+        "text": "Overkill!",
+        "seconds": 1.783,
+        "hitMs": 20
+      },
+      "vo.revenge": {
+        "file": "audio/voice/glass/vo.revenge.m4a",
+        "text": "Sweet revenge!",
+        "seconds": 2.04,
+        "hitMs": 514
+      },
+      "vo.combo": {
+        "file": "audio/voice/glass/vo.combo.m4a",
+        "text": "Combo!",
+        "seconds": 1.629,
+        "hitMs": 310
+      },
+      "vo.photofinish": {
+        "file": "audio/voice/glass/vo.photofinish.m4a",
+        "text": "Photo finish!",
+        "seconds": 2.056,
+        "hitMs": 77
+      }
+    }
+  },
+  "credits": {
+    "music": "Original compositions synthesised by tools/audio (Claude). Station \"New World Overdrive\" re-orchestrates the Largo theme of Dvorak's Symphony No. 9 (1893, public domain).",
+    "sfx": "Original, synthesised by tools/audio/sfx.py (no samples).",
+    "voice": "Kokoro-82M text-to-speech (Apache-2.0, hexgrad/Kokoro-82M via kokoro-onnx, MIT): am_fenrir (alloy) and bf_alice (glass), processed by tools/audio/build_sfx.py."
+  },
+  "loading": {
+    "comic": {
+      "file": "audio/music/_loading/comic.m4a",
+      "seconds": 5.676,
+      "hitMs": 1757
+    },
+    "vintage": {
+      "file": "audio/music/_loading/vintage.m4a",
+      "seconds": 6.376,
+      "hitMs": 1878
+    }
+  }
+}

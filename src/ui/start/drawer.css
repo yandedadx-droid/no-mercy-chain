@@ -1,0 +1,10 @@
+.audio-controls .audio-panel { z-index: 8; width: min(26rem, 93vw); padding: 1.1rem; gap: .7rem; }
+.audio-controls .audio-panel > label, .audio-controls .game-settings label:has(select) { display: grid; grid-template-columns: minmax(7em, auto) minmax(0, 1fr); gap: .8rem; align-items: center; }
+.audio-controls .audio-panel select { padding: .32rem; min-width: 0; width: 100%; }
+.audio-controls .game-settings fieldset legend { font-family: var(--font-subtitle); font-style: oblique 8deg; }
+.audio-controls .game-settings .drawer-row { display: grid; gap: .4rem; }
+.drawer-image-label { display: flex; align-items: center; gap: .4rem; }
+.drawer-image-label img { object-fit: cover; border-radius: 2px; }
+.audio-controls .game-settings .segments button { padding: .35em .6em; white-space: nowrap; }
+.audio-controls .audio-transport button { flex: 1; white-space: nowrap; padding-inline: .4rem; }
+.audio-controls .audio-panel p { margin: 0; }

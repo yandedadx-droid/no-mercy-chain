@@ -1,0 +1,17 @@
+.table-page button[data-pressed="true"], .end-sheet button[data-pressed="true"] {
+  translate: 0 3px;
+  transition: none;
+}
+.table-page .hand-card:hover:not([data-hovered]):not(:focus-visible)::after { opacity: 0; }
+.table-page .hand-card[data-hovered]::after { opacity: .7; }
+[data-reduced="false"] .table-page .hand-card[data-hovered]:not([data-pressed]) { translate: 0 -3px; }
+.card-color-corner { display: none; }
+[data-color-aid="true"] .card-color-corner {
+  display: inline-flex; align-items: center; gap: .13em;
+  color: #181824; background: #fffbed; font: 700 .78rem/1.1 system-ui,sans-serif;
+}
+[data-color-aid="true"] :is(.hand-card,.card-detail-face,.pile-face,.reserved-cards button) > .card-color-corner {
+  position: absolute; top: calc(var(--lift, 0px) + 3px); left: 2px; z-index: 2;
+  writing-mode: vertical-rl; padding: 3px 1px; border-radius: 3px; pointer-events: none;
+}
+.card-detail-face { position: relative; }

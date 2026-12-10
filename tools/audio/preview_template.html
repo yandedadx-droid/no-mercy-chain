@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>No Mercy · 音频试听</title>
+<style>
+:root{--ink:#1c1740;--pink:#f2609e;--violet:#7f6cf0;--cyan:#41c9e2;--lemon:#ffd95e;--paper:#f7f3ff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "Songti SC","Noto Serif SC",Georgia,serif}
+header{padding:28px 32px;background:linear-gradient(110deg,#ffd6ea,#e2dcff 55%,#c9f1fb);border-bottom:4px solid var(--ink)}
+h1{margin:0;font:900 40px/1.1 "Playfair Display",Didot,Georgia,serif}h1 em{color:var(--pink)}
+header p{margin:6px 0 0;max-width:900px}
+main{padding:20px 32px 48px;display:grid;gap:22px;max-width:1280px}
+section{background:#fff;border:3px solid var(--ink);box-shadow:7px 7px 0 var(--violet);padding:16px 20px}
+h2{margin:0 0 10px;font:900 24px/1.2 "Songti SC",serif}
+.station{border-top:2px solid #e6e0ff;padding:12px 0}.station:first-of-type{border-top:0}
+.station h3{margin:0;font:900 19px/1.3 "Playfair Display",Georgia,serif}.station .d{color:#4a4675;font-size:13px}
+.track{display:grid;grid-template-columns:260px 1fr 110px;gap:12px;align-items:center;margin-top:6px}
+.track span{font-size:13px;color:#4a4675}audio{width:100%;height:32px}
+table{border-collapse:collapse;width:100%}th,td{padding:4px 8px;border-bottom:1px solid #eee;text-align:left;font-size:14px}
+th{background:var(--ink);color:#fff;position:sticky;top:0}
+button{font:600 13px/1 "Jost",system-ui,sans-serif;padding:6px 12px;border:2px solid var(--ink);background:var(--lemon);cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+button.g{background:#d9f3fb}button:active{transform:translate(2px,2px);box-shadow:none}code{font-size:12px;color:#5b5790}
+.extras{display:flex;gap:8px;margin:4px 0 8px 272px;flex-wrap:wrap}
+</style></head><body>
+<header><h1>No Mercy <em>Audio</em> · 音频试听</h1>
+<p>六个音乐电台（每台约 15 分钟循环，每首带鼓点层与大调 / 小调 / 强力乐句）、两套音效包（<b>Alloy</b> 打击乐：铝合金 / 工业机械 / 无刷电机；<b>Glass</b> 弦乐：玻璃 / 三角钢琴 / 竖琴）和英文语音。音乐与音效由 <code>tools/audio</code> 程序合成；第二台重编德沃夏克《自新大陆》Largo 主题（公有领域）；第六台 Filter Disco 采样你提供的参考音乐。英文配音：Kokoro-82M（am_fenrir 男高音 / bf_alice 女高音）。</p></header>
+<main>
+<section><h2>音乐电台 Radio</h2><div id="stations"></div></section>
+<section><h2>音效 SFX（同一事件两种风格对比）</h2><table><thead><tr><th>事件键</th><th>Alloy</th><th>Glass</th><th>时长</th></tr></thead><tbody id="sfx"></tbody></table></section>
+<section><h2>英文语音 Voice</h2><table><thead><tr><th>键</th><th>台词</th><th>Alloy（男高音 am_fenrir）</th><th>Glass（女高音 bf_alice，老电台）</th></tr></thead><tbody id="voice"></tbody></table></section>
+</main>
+<script>
+const M = __MANIFEST__;
+const src = f => '../' + f;
+const fmt = s => `${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,'0')}`;
+let current = null;
+function play(f){ if(current){current.pause();} current = new Audio(src(f)); current.play(); }
+document.getElementById('stations').innerHTML = M.stations.map(s => `<div class="station"><h3>${s.name} <span class="d">· ${fmt(s.seconds)} 循环</span></h3><div class="d">${s.description}</div>` +
+  s.tracks.map(t => `<div class="track"><div><b>${t.title}</b><br><span>${t.key} · ${t.bpm} BPM</span></div><audio controls preload="none" src="${src(t.file)}"></audio><span>${fmt(t.seconds)}</span></div>` + (t.layers ? `<div class="extras"><button class="g" onclick="play('${t.layers.pulse}')">▶ 鼓点层</button>` + Object.entries(t.stingers || {}).map(([k, v]) => `<button onclick="play('${v.file}')">▶ ${({major:'大调乐句',minor:'小调乐句',power:'强力乐句'})[k] || k}</button>`).join('') + `</div>` : '')).join('') + '</div>').join('');
+document.getElementById('sfx').innerHTML = Object.keys(M.sfx.alloy).map(k => `<tr><td><code>${k}</code></td><td><button onclick="play('${M.sfx.alloy[k].file}')">▶ Alloy</button></td><td><button class="g" onclick="play('${M.sfx.glass[k].file}')">▶ Glass</button></td><td>${M.sfx.alloy[k].seconds.toFixed(2)}s / ${M.sfx.glass[k].seconds.toFixed(2)}s</td></tr>`).join('');
+document.getElementById('voice').innerHTML = Object.keys(M.voice.alloy).map(k => `<tr><td><code>${k}</code></td><td>${M.voice.alloy[k].text}</td><td><button onclick="play('${M.voice.alloy[k].file}')">▶ Alloy</button></td><td><button class="g" onclick="play('${M.voice.glass[k].file}')">▶ Glass</button></td></tr>`).join('');
+</script></body></html>

@@ -1,0 +1,22 @@
+.opponent .thinking { position: absolute; left: 50%; bottom: -9px; translate: -50% 0; display: flex;
+  gap: 3px; height: 6px; align-items: center; opacity: 0; pointer-events: none;
+  transition: opacity .18s ease; }
+.opponent[data-thinking="true"] .thinking { opacity: 1; }
+.thinking i { width: 5px; height: 5px; border-radius: 50%; background: var(--ink);
+  animation: thinking-dot 1.15s ease-in-out infinite; }
+.thinking i:nth-child(2) { animation-delay: .16s; }
+.thinking i:nth-child(3) { animation-delay: .32s; }
+@keyframes thinking-dot {
+  0%, 68%, 100% { transform: translateY(0); opacity: .3; }
+  34% { transform: translateY(-3px); opacity: 1; }
+}
+
+.opponent[data-thinking="true"][data-small-hand="true"] .backs { animation: thinking-sway 3.2s ease-in-out infinite;
+  transform-origin: 50% 100%; }
+@keyframes thinking-sway {
+  0%, 100% { transform: rotate(-1.7deg); }
+  50% { transform: rotate(1.7deg); }
+}
+
+[data-reduced="true"] .opponent .thinking i,
+[data-reduced="true"] .opponent[data-thinking="true"][data-small-hand="true"] .backs { animation: none; }

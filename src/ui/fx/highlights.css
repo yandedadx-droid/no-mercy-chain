@@ -1,0 +1,22 @@
+.fx-layer .plus-ten-impact, .fx-layer .parry-arrow {
+  left: var(--pile-x);
+  top: var(--pile-y);
+  opacity: 0;
+  animation: none;
+}
+
+:is(.opponent,.hand-title).lock-landed::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='16' viewBox='0 0 34 16'%3E%3Cg fill='none' stroke='%23373544' stroke-width='3'%3E%3Crect x='-4' y='3' width='22' height='9' rx='4.5'/%3E%3Crect x='12' y='6' width='22' height='6' rx='3'/%3E%3C/g%3E%3Cpath d='M1 4h11m7 3h9' stroke='%23f2eddc' stroke-width='1.5'/%3E%3C/svg%3E") left center / 34px 16px repeat-x;
+  transform: skewY(-7deg);
+  animation: wind-chain 300ms ease-out both;
+}
+@keyframes wind-chain {
+  from { transform: skewY(-7deg) scaleX(.08); opacity: .25; }
+  72% { transform: skewY(-7deg) scaleX(1.04); }
+  to { transform: skewY(-7deg); opacity: 1; }
+}
+[data-reduced="true"] .lock-landed::after { animation: none; }

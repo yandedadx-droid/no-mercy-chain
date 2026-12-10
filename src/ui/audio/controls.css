@@ -1,0 +1,28 @@
+.audio-controls { position: relative; display: flex; gap: .35rem; z-index: 5; }
+.cover { position: relative; }
+.cover > .audio-controls { position: absolute; top: 1rem; right: 1rem; }
+.audio-panel { position: absolute; top: calc(100% + .45rem); right: 0; display: grid; gap: .7rem;
+  width: min(21rem, 92vw); padding: 1rem; max-height: 78dvh; overflow: auto; border: var(--edge);
+  background: var(--paper); color: var(--ink); box-shadow: var(--shadow); }
+.audio-panel > label { display: grid; grid-template-columns: 5em 1fr; align-items: center; font-weight: bold; }
+.audio-panel select { min-width: 0; border: var(--edge); color: var(--ink); background: var(--paper); font: inherit; }
+.audio-panel input { accent-color: var(--ink); }
+.audio-panel p { color: var(--muted); font-size: .85em; }
+.audio-title { display: grid; padding: .55rem; background: var(--lemon); border: var(--edge); }
+.audio-transport, .audio-switches { display: flex; justify-content: space-between; gap: .25rem; }
+@media (max-width: 700px) { .audio-panel { position: fixed; top: 4.5rem; right: 4vw; } }
+.end-sheet > .audio-controls { justify-content: flex-end; }
+.end-sheet .audio-panel { position: fixed; top: 10vh; right: max(4vw, calc((100vw - 800px) / 2)); }
+
+.audio-calibration { display: grid; gap: .45rem; min-width: 0; }
+.audio-calibration label { display: grid; grid-template-columns: 1fr auto; }
+.audio-calibration input { width: 100%; grid-column: 1 / -1; }
+.audio-calibration p { margin: 0; }
+.audio-calibration > div { display: flex; flex-wrap: wrap; gap: .5rem; }
+.calibration-light { width: 2rem; height: 2rem; background: var(--ink); border-radius: 50%; opacity: .12; }
+
+.audio-panel .settings-group { border-top: 1px solid currentColor; padding-top: .5rem; margin-top: .25rem; }
+.audio-panel .settings-group > summary { cursor: pointer; font-weight: 700; padding: .2rem 0; }
+.audio-panel .settings-group[open] > summary { margin-bottom: .4rem; }
+.audio-panel .settings-group > :not(summary) + :not(summary) { margin-top: .45rem; }
+.audio-panel .audio-mute { display: flex; align-items: center; gap: .45rem; justify-content: start; }

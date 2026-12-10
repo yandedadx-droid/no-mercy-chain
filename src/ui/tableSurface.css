@@ -1,0 +1,338 @@
+.table-stage {
+  position: relative;
+  align-self: stretch;
+  justify-self: stretch;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+
+.polygon-table {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  z-index: 0;
+  --felt: #8a8fa3;
+}
+.polygon-table[data-color="R"] { --felt: #ff3b5c; }
+.polygon-table[data-color="Y"] { --felt: #ffd21f; }
+.polygon-table[data-color="G"] { --felt: #1fe07a; }
+.polygon-table[data-color="B"] { --felt: #2f7bff; }
+
+.table-surface-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.table-surface-shadow,
+.table-surface-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.table-surface-shadow {
+  filter: blur(22px);
+  transform: translateY(14px);
+}
+.table-surface-shadow::before,
+.table-surface-glow::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  clip-path: var(--table-clip);
+  border-radius: 0;
+}
+.table-surface-shadow::before { background: rgba(10, 8, 22, .5); }
+.table-surface-glow {
+  filter: blur(18px);
+  transform: translateY(8px);
+  opacity: .28;
+  transition: opacity .45s ease;
+}
+.table-surface-glow::before { background: var(--felt); }
+.polygon-table[data-material="wood"] .table-surface-glow { opacity: .48; }
+
+.table-surface {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  border: 0;
+  outline: 0;
+  clip-path: var(--table-clip);
+  background: rgba(255, 255, 255, .06);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  backdrop-filter: blur(14px) saturate(1.15);
+}
+.surface-tint,
+.surface-sheen,
+.surface-bevel {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+.surface-tint { opacity: 0; transition: opacity .45s ease; }
+.surface-tint[data-tint="R"] { background: #ff3b5c; }
+.surface-tint[data-tint="Y"] { background: #ffd21f; }
+.surface-tint[data-tint="G"] { background: #1fe07a; }
+.surface-tint[data-tint="B"] { background: #2f7bff; }
+.polygon-table[data-color="R"] .surface-tint[data-tint="R"],
+.polygon-table[data-color="Y"] .surface-tint[data-tint="Y"],
+.polygon-table[data-color="G"] .surface-tint[data-tint="G"],
+.polygon-table[data-color="B"] .surface-tint[data-tint="B"] { opacity: .22; }
+.surface-sheen {
+  background: linear-gradient(134deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, .12) 34%, transparent 64%, rgba(8, 6, 20, .12));
+}
+.surface-bevel { display: none; }
+
+.table-surface[data-material="wood"] {
+  background-color: #8a5731;
+  background-image:
+    linear-gradient(134deg, rgba(255, 255, 255, .16), rgba(30, 14, 4, .18)),
+    url('/textures/wood-table.jpg');
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.table-surface[data-material="wood"] .surface-tint { display: none; }
+.table-surface[data-material="wood"] .surface-sheen {
+  background: linear-gradient(134deg, rgba(255, 255, 255, .28), transparent 44%);
+}
+.table-surface[data-material="wood"] .surface-bevel {
+  display: block;
+  background: radial-gradient(ellipse at 50% 42%, transparent 40%, rgba(62, 31, 11, .3) 76%, rgba(27, 12, 4, .58) 100%);
+}
+
+.polygon-table[data-guess] .table-surface-glow { animation: table-guess-pulse 1.6s ease-in-out infinite; }
+@keyframes table-guess-pulse {
+  0%, 100% { opacity: .26; }
+  50% { opacity: .5; }
+}
+.polygon-table[data-material="wood"][data-guess] .table-surface-glow { animation-name: table-guess-pulse-wood; }
+@keyframes table-guess-pulse-wood {
+  0%, 100% { opacity: .5; }
+  50% { opacity: .75; }
+}
+
+.polygon-table .opponents {
+  position: absolute;
+  inset: 0;
+  display: block;
+  z-index: 2;
+}
+.polygon-table .opponent {
+  position: absolute;
+  width: 128px;
+  height: 80px;
+
+  margin: -40px 0 0 -64px;
+  padding: 3px 6px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1px;
+  text-align: center;
+  border: 0;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--paper) 58%, transparent);
+  -webkit-backdrop-filter: blur(7px) saturate(1.15);
+  backdrop-filter: blur(7px) saturate(1.15);
+  box-shadow: 0 1px 0 color-mix(in srgb, #fff 55%, transparent) inset, 0 10px 24px -10px rgba(10, 8, 24, .45);
+  transition: translate .16s cubic-bezier(.2, 1.6, .5, 1), box-shadow .16s;
+  z-index: 2;
+}
+.polygon-table[data-material="wood"] .opponent { background: color-mix(in srgb, var(--paper) 84%, transparent); }
+.polygon-table .opponent:hover { translate: 0 -3px; }
+.polygon-table .opponent[data-current="true"] {
+  background: color-mix(in srgb, var(--lemon) 68%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--lemon) 80%, transparent), 0 12px 26px -10px rgba(10, 8, 24, .5);
+}
+.polygon-table .opponent[data-target="true"] {
+  background: color-mix(in srgb, var(--danger, #e2304a) 34%, color-mix(in srgb, var(--paper) 60%, transparent));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--danger, #e2304a) 70%, transparent), 0 12px 26px -10px rgba(10, 8, 24, .5);
+}
+.polygon-table .opponent[data-out="true"] { filter: grayscale(1); opacity: .55; }
+.polygon-table .opponent > strong {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .25em;
+  width: 100%;
+  min-height: 14px;
+  font-size: .7rem;
+  line-height: 14px;
+  white-space: nowrap;
+}
+.polygon-table .opponent > strong span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.polygon-table .seat-badges {
+  position: absolute;
+  left: 50%;
+  top: -9px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 2px;
+  z-index: 6;
+  font-size: .58rem;
+  line-height: 13px;
+  white-space: nowrap;
+}
+.polygon-table .seat-badges > * { padding: 0 4px; border: 0; border-radius: 6px; }
+.polygon-table .seat-facts {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .65em;
+  height: 14px;
+  font-size: .64rem;
+  line-height: 14px;
+  white-space: nowrap;
+}
+.polygon-table .seat-uno,
+.polygon-table .seat-bet,
+.polygon-table .pick-status {
+  position: absolute;
+  z-index: 7;
+  font-size: .58rem;
+  line-height: 13px;
+  padding: 0 4px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.polygon-table .seat-uno { top: 2px; right: 3px; background: var(--pink); color: var(--ink); }
+.polygon-table .seat-bet { right: 3px; bottom: 2px; background: var(--paper); color: var(--ink); }
+.polygon-table .pick-status {
+  left: 50%;
+  top: -22px;
+  transform: translateX(-50%);
+  background: var(--lemon);
+  color: var(--ink);
+  font-weight: 800;
+}
+.polygon-table .elimination {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 20px;
+  z-index: 8;
+  padding: 1px 4px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--ink) 84%, transparent);
+  color: var(--paper);
+  font-size: .62rem;
+  line-height: 15px;
+  white-space: nowrap;
+}
+
+.polygon-table .backs {
+  position: relative;
+  width: 100%;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  align-items: initial;
+  overflow: visible;
+}
+.polygon-table .opponent-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: block;
+  width: 18px;
+  height: 26px;
+  margin: 0;
+  transform-origin: 50% 50%;
+  transform: translate(calc(-50% + var(--fan-x, 0px)), calc(-50% + var(--fan-y, 0px) + 14.5px + var(--fan-lift, 0px))) rotate(var(--fan-rot, 0deg));
+  transition: transform .18s ease;
+  z-index: calc(var(--i, 0) + 1);
+}
+.polygon-table .opponent-card img,
+.polygon-table .opponent-card:last-of-type img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 3px;
+  transform: none;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, .28), 0 3px 6px -1px rgba(0, 0, 0, .3), 0 10px 16px -8px rgba(0, 0, 0, .35);
+}
+.polygon-table .opponent-card[data-picked] {
+  --fan-lift: -10px;
+  z-index: 40;
+}
+.polygon-table .opponent-card[data-picked] img {
+  box-shadow: 0 0 0 2px var(--lemon), 0 2px 3px rgba(0, 0, 0, .3), 0 14px 18px -6px rgba(0, 0, 0, .45);
+}
+.polygon-table .fan-count {
+  position: absolute;
+  right: 7px;
+  bottom: -2px;
+  z-index: 45;
+  min-width: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: .6rem;
+  line-height: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.polygon-table .table-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: var(--table-center-w, 200px);
+  max-height: var(--table-center-h, 200px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  z-index: 1;
+}
+.polygon-table .table-center .chain {
+  zoom: .7;
+  width: 100%;
+  max-width: 100%;
+  padding: 6px 8px;
+}
+.polygon-table .table-center .chain .chain-count strong { font-size: clamp(56px, 7vh, 76px); }
+.polygon-table .table-mode { padding: 1px 8px; border: 0; font-size: .72rem; white-space: nowrap; }
+.polygon-table .table-center .turn-arrow { font-size: .68rem; }
+.polygon-table .table-center .duel { font-size: .7rem; padding: 3px 6px; }
+
+.polygon-table .you-vertex {
+  position: absolute;
+  z-index: 4;
+  transform: translate(-50%, -50%);
+  padding: 1px 8px;
+  border: 0;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--paper) 74%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 14px -8px rgba(10, 8, 24, .5);
+  font-size: .72rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.arena.arena[data-shaking="true"] { animation: none; }
+.arena[data-shaking="true"] :is(.piles, .opponents) { animation: table-impact-shake 160ms both; }
+@keyframes table-impact-shake {
+  20%, 60% { transform: translateX(-2px); }
+  40% { transform: translateX(2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .polygon-table[data-guess] .table-surface-glow { animation: none; }
+  .polygon-table .opponent-card { transition: none; }
+}
+[data-reduced="true"] .polygon-table[data-guess] .table-surface-glow { animation: none; }
+[data-reduced="true"] .polygon-table .opponent-card { transition: none; }

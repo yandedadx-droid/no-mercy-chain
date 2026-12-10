@@ -1,0 +1,39 @@
+:root {
+  --ink: #211936;
+  --paper: #fffcf4;
+  --canvas: #f3efe7;
+  --danger: #af1841;
+  --danger-wash: #ffe3e8;
+  --pink: #ff86b8;
+  --violet: #b3a0f9;
+  --sky: #91dfe7;
+  --lemon: #ffe570;
+  --mint: #9bdda5;
+  --muted: #665b72;
+  --dot: #66567e40;
+  --shine: #ffffff;
+  --clear: transparent;
+  --font: Didot, "Bodoni 72", Georgia, "Songti SC", "Noto Serif SC", serif;
+  --edge: 2px solid var(--ink);
+  --shadow: 5px 5px 0 var(--ink);
+  --slab: 0 0 0 2px var(--paper), 2px 3px 0 3px var(--violet), 4px 6px 0 3px var(--ink), 7px 10px 12px var(--dot);
+  --dots: radial-gradient(var(--dot) 1px, var(--clear) 1.5px) 0 0 / 7px 7px;
+  --sunburst: repeating-conic-gradient(from 10deg at 73% 55%, var(--clear) 0 13deg, var(--shine) 13.3deg 13.8deg, var(--clear) 14deg 18deg);
+  --poster: linear-gradient(115deg, var(--paper) 18%, var(--violet) 66%, var(--sky));
+  --background-image: url('/backgrounds/comic/cosmos.webp');
+  --background-dim: .34;
+}
+[data-color="R"] { --swatch: var(--pink); }
+[data-color="Y"] { --swatch: var(--lemon); }
+[data-color="G"] { --swatch: var(--mint); }
+[data-color="B"] { --swatch: var(--sky); }
+:root {
+  --lamp-gold: var(--lemon);
+  --lamp-cold: var(--sky);
+  --lamp-hot: var(--danger);
+  --lamp-glow: 0 0 9px 3px currentColor;
+  --lamp-radius: 50%;
+  --button-rest: 0 3px 0 var(--ink);
+  --button-down: 0 0 0 var(--ink);
+  --spotlight: color-mix(in srgb,var(--ink) 74%, transparent);
+}
