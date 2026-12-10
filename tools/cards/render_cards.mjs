@@ -38,7 +38,7 @@ function svg(name, stroke = 2.1) {
 }
 
 function face(spec) {
-  const { suit, kind, n, key } = spec;
+  const { suit, kind, n } = spec;
   const pal = suit === 'w' ? WILD : SUITS[suit];
   const category = CATEGORY_OF[kind];
   const label = kind === 'num' ? String(n) : /^d\d+$/.test(kind) ? '+' + kind.slice(1) : /^parry/.test(kind) ? '+' + kind.slice(5) : '';

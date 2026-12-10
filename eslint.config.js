@@ -18,9 +18,10 @@ export default defineConfig([
     extends: [reactHooks.configs.flat.recommended],
   },
   {
-    files: ['scripts/*.mjs'],
+    files: ['scripts/*.mjs', 'tools/**/*.mjs'],
     languageOptions: {
       globals: {
+        document: 'readonly',
         AbortSignal: 'readonly',
         URL: 'readonly',
         console: 'readonly',
