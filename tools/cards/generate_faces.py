@@ -1,176 +1,413 @@
 from __future__ import annotations
 
 import math
+import random
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+import numpy as np
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'public' / 'cards'
-TITLE = str(ROOT / 'public' / 'fonts' / 'SmileySans-Oblique.subset.woff2')
-BODY = str(ROOT / 'public' / 'fonts' / 'NotoSansSC.subset.woff2')
 W, H, S = 330, 512, 3
-INK = (33, 25, 54)
-PAPER = (255, 252, 244)
-GOLD = (246, 200, 76)
-COLORS = {'r': (232, 49, 63), 'y': (246, 194, 27), 'g': (31, 174, 91), 'b': (42, 111, 224)}
-WILD = [(232, 49, 63), (246, 194, 27), (31, 174, 91), (42, 111, 224)]
-COLORED = {'counter': '反', 'ban': '禁', 'dodge': '闪', 'd2': '+2', 'd4': '+4', 'discard': '弃'}
-WILDS = {'d6': '+6', 'd10': '+10', 'parry4': '反+4', 'parry8': '反+8', 'verdict': '猜',
-         'discard': '弃', 'laststand': '背水', 'deatheye': '眼'}
+CW, CH = W * S, H * S
+COLORS = {'r': (255, 59, 48), 'y': (255, 204, 0), 'g': (52, 199, 89), 'b': (0, 122, 255)}
+WILD = [(255, 59, 48), (255, 204, 0), (52, 199, 89), (0, 122, 255)]
+INK = (28, 28, 30)
 
 
-def font(path, size):
-    return ImageFont.truetype(path, size * S)
+def mix(a, b, t):
+    return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
 
 
-def text_center(draw, xy, text, fnt, fill, stroke=0, stroke_fill=INK):
-    box = draw.textbbox((0, 0), text, font=fnt, stroke_width=stroke)
-    x = xy[0] - (box[0] + box[2]) / 2
-    y = xy[1] - (box[1] + box[3]) / 2
-    draw.text((x, y), text, font=fnt, fill=fill, stroke_width=stroke, stroke_fill=stroke_fill)
+def ground(color, seed, wild=False):
+    rng = random.Random(seed)
+    top = mix(color, (255, 255, 255), .28) if not wild else (44, 44, 50)
+    bottom = mix(color, (0, 0, 0), .32) if not wild else (14, 14, 18)
+    y = np.linspace(0, 1, CH)[:, None, None]
+    x = np.linspace(0, 1, CW)[None, :, None]
+    t = np.clip(.65 * y + .35 * x, 0, 1)
+    arr = np.array(top, float) * (1 - t) + np.array(bottom, float) * t
+    img = Image.fromarray(arr.astype(np.uint8), 'RGB')
+    blobs = Image.new('RGB', (CW, CH), (0, 0, 0))
+    d = ImageDraw.Draw(blobs)
+    hues = WILD if wild else [mix(color, (255, 255, 255), .55), mix(color, (255, 120, 200), .35),
+                              mix(color, (120, 200, 255), .35), mix(color, (255, 255, 255), .2)]
+    for i, h in enumerate(hues):
+        r = rng.uniform(.22, .34) * CW
+        cx, cy = rng.uniform(.1, .9) * CW, (.15 + .23 * i) * CH
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=h)
+    blobs = blobs.filter(ImageFilter.GaussianBlur(70 * S))
+    return Image.blend(img, ImageChops.screen(img, blobs), .75 if wild else .55)
 
 
-def fit(text, path, max_w, max_h, start):
-    size = start
-    while size > 20:
-        fnt = font(path, size)
-        box = fnt.getbbox(text, stroke_width=4 * S)
-        if box[2] - box[0] <= max_w * S and box[3] - box[1] <= max_h * S:
-            return fnt
-        size -= 4
-    return font(path, size)
+def rounded_mask(box, radius):
+    m = Image.new('L', (CW, CH), 0)
+    ImageDraw.Draw(m).rounded_rectangle(box, radius=radius, fill=255)
+    return m
 
 
-def halftone(img, color, step=14):
-    dots = Image.new('RGBA', img.size, (0, 0, 0, 0))
-    d = ImageDraw.Draw(dots)
-    shade = tuple(max(0, c - 34) for c in color) + (110,)
-    for yy in range(0, H * S, step * S):
-        for xx in range(0, W * S, step * S):
-            off = (step * S // 2) if (yy // (step * S)) % 2 else 0
-            r = 2.2 * S * (0.4 + 0.6 * yy / (H * S))
-            cx, cy = xx + off, yy
-            d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=shade)
-    img.alpha_composite(dots)
+def refract(src, box, strength=.18):
+    x0, y0, x1, y1 = [int(v) for v in box]
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    rx, ry = (x1 - x0) / 2, (y1 - y0) / 2
+    a = np.asarray(src).astype(np.float32)
+    yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32)
+    nx, ny = (xx - cx) / rx, (yy - cy) / ry
+    d = np.sqrt(nx * nx + ny * ny)
+    band = .3
+    k = np.clip((d - (1 - band)) / band, 0, 1) ** 2
+    scale = 1 - strength * k
+    sx = np.clip(cx + (xx - cx) * scale, 0, CW - 1).astype(np.int32)
+    sy = np.clip(cy + (yy - cy) * scale, 0, CH - 1).astype(np.int32)
+    out = a.copy()
+    out[y0:y1, x0:x1] = a[sy, sx]
+    return Image.fromarray(out.astype(np.uint8), 'RGB')
 
 
-def ellipse_layer(fill_quads=None, fill=PAPER):
-    layer = Image.new('RGBA', (W * S, H * S), (0, 0, 0, 0))
-    d = ImageDraw.Draw(layer)
-    box = (W * S * 0.12, H * S * 0.2, W * S * 0.88, H * S * 0.8)
-    if fill_quads:
-        for i, c in enumerate(fill_quads):
-            d.pieslice(box, -90 + i * 90, i * 90, fill=c + (255,))
-        d.ellipse(box, outline=PAPER + (255,), width=7 * S)
+def rim(box, radius, width, alpha=1.0):
+    layer = Image.new('RGBA', (CW, CH), (0, 0, 0, 0))
+    ring = Image.new('L', (CW, CH), 0)
+    d = ImageDraw.Draw(ring)
+    d.rounded_rectangle(box, radius=radius, outline=255, width=width)
+    x0, y0, x1, y1 = box
+    gx = np.linspace(0, 1, CW)[None, :]
+    gy = np.linspace(0, 1, CH)[:, None]
+    u = np.clip(((gx - x0 / CW) / max(1e-3, (x1 - x0) / CW) + (gy - y0 / CH) / max(1e-3, (y1 - y0) / CH)) / 2, 0, 1)
+    light = .95 - 1.6 * u + 1.9 * np.maximum(0, u - .62) ** 1.2
+    light = np.clip(light, .12, 1)
+    lum = (np.asarray(ring, np.float32) / 255 * light * 255 * alpha).astype(np.uint8)
+    layer.putalpha(Image.fromarray(lum, 'L'))
+    white = Image.new('RGBA', (CW, CH), (255, 255, 255, 255))
+    white.putalpha(layer.getchannel('A'))
+    return white
+
+
+def glass_lens(img, box, radius, tint=(255, 255, 255), tint_a=.16, blur=14):
+    base = refract(img, box)
+    frosted = base.filter(ImageFilter.GaussianBlur(blur * S))
+    frosted = Image.blend(frosted, Image.new('RGB', (CW, CH), tint), tint_a)
+    hsv = np.asarray(frosted.convert('HSV')).astype(np.float32)
+    hsv[..., 1] = np.clip(hsv[..., 1] * 1.25, 0, 255)
+    frosted = Image.fromarray(hsv.astype(np.uint8), 'HSV').convert('RGB')
+    shadow = Image.new('RGBA', (CW, CH), (0, 0, 0, 0))
+    sb = (box[0] + 6 * S, box[1] + 14 * S, box[2] + 6 * S, box[3] + 18 * S)
+    ImageDraw.Draw(shadow).rounded_rectangle(sb, radius=radius, fill=(0, 0, 0, 90))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(16 * S))
+    out = img.convert('RGBA')
+    out.alpha_composite(shadow)
+    mask = rounded_mask(box, radius)
+    out.paste(frosted, (0, 0), mask)
+    hl = Image.new('RGBA', (CW, CH), (0, 0, 0, 0))
+    x0, y0, x1, y1 = box
+    ImageDraw.Draw(hl).rounded_rectangle((x0 + 8 * S, y0 + 6 * S, x1 - 8 * S, y0 + (y1 - y0) * .46), radius=radius, fill=(255, 255, 255, 46))
+    hl = hl.filter(ImageFilter.GaussianBlur(10 * S))
+    hl.putalpha(ImageChops.multiply(hl.getchannel('A'), mask))
+    out.alpha_composite(hl)
+    out.alpha_composite(rim(box, radius, 3 * S))
+    inner = rim((x0 + 4 * S, y0 + 4 * S, x1 - 4 * S, y1 - 4 * S), max(1, radius - 4 * S), S, .35)
+    out.alpha_composite(inner)
+    return out
+
+
+def emboss(out, mask, fill=(255, 255, 255), glow=None):
+    m = mask
+    if glow:
+        g = Image.new('RGBA', (CW, CH), glow + (0,))
+        g.putalpha(m.filter(ImageFilter.GaussianBlur(14 * S)).point(lambda v: int(v * .7)))
+        out.alpha_composite(g)
+    sh = Image.new('RGBA', (CW, CH), (0, 0, 0, 0))
+    sh.putalpha(ImageChops.offset(m, 0, 5 * S).filter(ImageFilter.GaussianBlur(6 * S)).point(lambda v: int(v * .38)))
+    out.alpha_composite(sh)
+    gy = np.linspace(0, 1, CH)[:, None, None]
+    top = np.array(fill, float)
+    bot = np.array(mix(fill, (200, 210, 230), .35), float)
+    grad = (top * (1 - gy) + bot * gy) * np.ones((1, CW, 1))
+    body = Image.fromarray(grad.astype(np.uint8), 'RGB').convert('RGBA')
+    body.putalpha(m.point(lambda v: int(v * .96)))
+    out.alpha_composite(body)
+    edge = ImageChops.subtract(m, ImageChops.offset(m, 0, 3 * S)).filter(ImageFilter.GaussianBlur(1.2 * S))
+    e = Image.new('RGBA', (CW, CH), (255, 255, 255, 0))
+    e.putalpha(edge)
+    out.alpha_composite(e)
+
+
+class Pen:
+    def __init__(self, cx, cy, size):
+        self.m = Image.new('L', (CW, CH), 0)
+        self.d = ImageDraw.Draw(self.m)
+        self.cx, self.cy, self.u = cx, cy, size / 100
+
+    def p(self, x, y):
+        return self.cx + x * self.u, self.cy + y * self.u
+
+    def circle(self, x, y, r, fill=255, width=0):
+        a, b = self.p(x - r, y - r)
+        c, d = self.p(x + r, y + r)
+        if width:
+            self.d.ellipse((a, b, c, d), outline=fill, width=int(width * self.u))
+        else:
+            self.d.ellipse((a, b, c, d), fill=fill)
+
+    def poly(self, pts, fill=255):
+        self.d.polygon([self.p(x, y) for x, y in pts], fill=fill)
+
+    def rrect(self, x, y, w, h, r, angle=0, fill=255):
+        layer = Image.new('L', (CW, CH), 0)
+        a, b = self.p(x - w / 2, y - h / 2)
+        c, d = self.p(x + w / 2, y + h / 2)
+        ImageDraw.Draw(layer).rounded_rectangle((a, b, c, d), radius=r * self.u, fill=fill)
+        if angle:
+            px, py = self.p(x, y)
+            layer = layer.rotate(-angle, resample=Image.BICUBIC, center=(px, py))
+        self.m = ImageChops.lighter(self.m, layer) if fill else ImageChops.subtract(self.m, layer.point(lambda v: 255 if v else 0))
+        self.d = ImageDraw.Draw(self.m)
+
+    def stack(self, x, y, w, h, r, angle=0, gap=4):
+        layer = Image.new('L', (CW, CH), 0)
+        a, b = self.p(x - w / 2, y - h / 2)
+        c, d = self.p(x + w / 2, y + h / 2)
+        ImageDraw.Draw(layer).rounded_rectangle((a, b, c, d), radius=r * self.u, fill=255)
+        if angle:
+            px, py = self.p(x, y)
+            layer = layer.rotate(-angle, resample=Image.BICUBIC, center=(px, py))
+        size = int(gap * self.u) * 2 + 1
+        self.m = ImageChops.subtract(self.m, layer.filter(ImageFilter.MaxFilter(size)))
+        self.m = ImageChops.lighter(self.m, layer)
+        self.d = ImageDraw.Draw(self.m)
+
+    def arc(self, x, y, r, start, end, width):
+        a, b = self.p(x - r, y - r)
+        c, d = self.p(x + r, y + r)
+        self.d.arc((a, b, c, d), start, end, fill=255, width=int(width * self.u))
+
+    def arrowhead(self, x, y, angle, size):
+        t = math.radians(angle)
+        pts = [(x + math.cos(t) * size, y + math.sin(t) * size),
+               (x + math.cos(t + 2.4) * size * .8, y + math.sin(t + 2.4) * size * .8),
+               (x + math.cos(t - 2.4) * size * .8, y + math.sin(t - 2.4) * size * .8)]
+        self.poly(pts)
+
+
+PIPS = {
+    1: [(0, 0)], 2: [(-1, -1), (1, 1)], 3: [(-1, -1), (0, 0), (1, 1)], 4: [(-1, -1), (1, -1), (-1, 1), (1, 1)],
+    5: [(-1, -1), (1, -1), (0, 0), (-1, 1), (1, 1)], 6: [(-1, -1), (1, -1), (-1, 0), (1, 0), (-1, 1), (1, 1)],
+    7: [(-1, -1), (1, -1), (-1, 0), (0, 0), (1, 0), (-1, 1), (1, 1)],
+    8: [(-1, -1), (0, -1), (1, -1), (-1, 0), (1, 0), (-1, 1), (0, 1), (1, 1)],
+    9: [(x, y) for y in (-1, 0, 1) for x in (-1, 0, 1)],
+    10: [(-1, -1.5), (1, -1.5), (-1, -.5), (1, -.5), (0, -1), (0, 1), (-1, .5), (1, .5), (-1, 1.5), (1, 1.5)],
+}
+
+
+def sym_pips(pen, n):
+    if n == 0:
+        pen.circle(0, 0, 34, width=13)
+        return
+    gap = 30 if n <= 9 else 26
+    r = 14 if n <= 4 else 12 if n <= 9 else 10.5
+    for x, y in PIPS[n]:
+        pen.circle(x * gap, y * gap, r)
+
+
+def sym_reverse(pen):
+    pen.arc(0, 0, 34, 200, 340, 13)
+    pen.arrowhead(29, -16, 80, 17)
+    pen.arc(0, 0, 34, 20, 160, 13)
+    pen.arrowhead(-29, 16, 260, 17)
+
+
+def sym_ban(pen):
+    pen.circle(0, 0, 38, width=13)
+    pen.rrect(0, 0, 80, 13, 6, angle=-45)
+
+
+def sym_bolt(pen):
+    pen.poly([(8, -46), (-26, 6), (-2, 6), (-12, 46), (26, -8), (2, -8)])
+
+
+def sym_fan(pen, n, y=0, spread=15, w=26, h=38):
+    k = min(n, 5)
+    step = 13 if k > 3 else 16
+    for i in range(k):
+        o = i - (k - 1) / 2
+        pen.stack(o * step, y + abs(o) * 4, w, h, 5, angle=o * spread, gap=3.2)
+
+
+def sym_draw(pen, n):
+    if n >= 10:
+        sym_fan(pen, 5, y=-22, w=22, h=32)
+        sym_fan(pen, 5, y=24, w=22, h=32)
     else:
-        d.ellipse(box, fill=fill + (255,), outline=INK + (255,), width=3 * S)
-    return layer.rotate(-28, resample=Image.BICUBIC, center=(W * S / 2, H * S / 2))
+        sym_fan(pen, n, y=6)
+    pen.rrect(30, -34, 26, 8, 4)
+    pen.rrect(30, -34, 8, 26, 4)
 
 
-def base(color, border=PAPER):
-    img = Image.new('RGBA', (W * S, H * S), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    d.rounded_rectangle((0, 0, W * S - 1, H * S - 1), radius=26 * S, fill=border + (255,))
-    inner = Image.new('RGBA', (W * S, H * S), (0, 0, 0, 0))
-    ImageDraw.Draw(inner).rounded_rectangle((14 * S, 14 * S, (W - 14) * S, (H - 14) * S), radius=18 * S, fill=color + (255,))
-    halftone(inner, color)
-    mask = Image.new('L', (W * S, H * S), 0)
-    ImageDraw.Draw(mask).rounded_rectangle((14 * S, 14 * S, (W - 14) * S, (H - 14) * S), radius=18 * S, fill=255)
-    img.paste(inner, (0, 0), mask)
-    d.rounded_rectangle((0, 0, W * S - 1, H * S - 1), radius=26 * S, outline=INK + (255,), width=3 * S)
-    return img
+def sym_discard(pen):
+    sym_fan(pen, 3, y=-10)
+    pen.rrect(0, 26, 9, 22, 4)
+    pen.arrowhead(0, 44, 90, 15)
 
 
-def corners(img, label, color):
-    d = ImageDraw.Draw(img)
-    fnt = fit(label, TITLE, 74, 60, 56)
-    d.text((34 * S, 26 * S), label, font=fnt, fill=PAPER, stroke_width=3 * S, stroke_fill=INK)
-    flipped = Image.new('RGBA', img.size, (0, 0, 0, 0))
-    ImageDraw.Draw(flipped).text((34 * S, 26 * S), label, font=fnt, fill=PAPER, stroke_width=3 * S, stroke_fill=INK)
-    img.alpha_composite(flipped.rotate(180))
+def sym_parry(pen, n):
+    sym_fan(pen, 4 if n == 4 else 5, y=0, w=20, h=30, spread=10)
+    if n == 8:
+        pen.circle(0, 0, 9)
+    pen.arc(0, 0, 44, 210, 330, 8)
+    pen.arrowhead(38, -22, 80, 12)
+    pen.arc(0, 0, 44, 30, 150, 8)
+    pen.arrowhead(-38, 22, 260, 12)
 
 
-def save(img, name):
-    rgb = Image.new('RGB', img.size, PAPER)
-    rgb.paste(img, (0, 0), img)
-    rgb.resize((W, H), Image.LANCZOS).save(OUT / f'{name}.jpg', quality=90)
+def sym_wheel(pen):
+    pen.circle(0, 4, 36, width=12)
+    for i in range(4):
+        a = math.radians(i * 90 + 45)
+        pen.rrect(math.cos(a) * 17, 4 + math.sin(a) * 17, 10, 10, 5)
+    pen.poly([(0, -46), (-10, -60), (10, -60)])
 
 
-def colored_card(c, key, label):
-    color = COLORS[c]
-    img = base(color)
-    img.alpha_composite(ellipse_layer())
-    d = ImageDraw.Draw(img)
-    fnt = fit(label, TITLE, 200, 190, 190)
-    text_center(d, (W * S / 2, H * S / 2), label, fnt, color, stroke=6 * S)
-    corners(img, label, color)
-    save(img, f'{c}{key}' if key.isdigit() else f'{c}-{key}')
+def sym_eye(pen):
+    pts = [(math.cos(t) * 46, math.sin(t) * 26 * (1 if math.sin(t) >= 0 else 1)) for t in np.linspace(0, 2 * math.pi, 60)]
+    pen.poly(pts)
+    pen.circle(0, 0, 17, fill=0)
+    pen.circle(0, 0, 9)
+    pen.circle(-6, -6, 4, fill=0)
 
 
-def wild_card(key, label):
-    legend = key in ('laststand', 'deatheye')
-    img = base(INK, GOLD if legend else PAPER)
-    img.alpha_composite(ellipse_layer(WILD))
-    d = ImageDraw.Draw(img)
-    if key == 'deatheye':
-        cx, cy = W * S / 2, H * S / 2
-        d.ellipse((cx - 110 * S, cy - 62 * S, cx + 110 * S, cy + 62 * S), fill=PAPER, outline=INK, width=6 * S)
-        d.ellipse((cx - 46 * S, cy - 46 * S, cx + 46 * S, cy + 46 * S), fill=INK)
-        d.ellipse((cx - 16 * S, cy - 30 * S, cx + 4 * S, cy - 10 * S), fill=PAPER)
-    else:
-        fnt = fit(label, TITLE, 220, 170, 170)
-        text_center(d, (W * S / 2, H * S / 2), label, fnt, PAPER, stroke=7 * S)
+def flame_pts(scale, dy=0):
+    pts = []
+    for t in np.linspace(0, 2 * math.pi, 90):
+        x = math.sin(t) * 30
+        y = -math.cos(t) * 30
+        if y < 0:
+            k = -y / 30
+            x *= (1 - k) ** 1.6
+            y = -30 - k * 52
+        y += 12 + dy
+        pts.append((x * scale, y * scale + (1 - scale) * 20))
+    return pts
+
+
+def sym_flame(pen):
+    pen.poly(flame_pts(1))
+    pen.poly(flame_pts(.5, 14), fill=0)
+
+
+def sym_heart(pen):
+    pen.circle(-16, -8, 20)
+    pen.circle(16, -8, 20)
+    pen.poly([(-34, 0), (34, 0), (0, 40)])
+
+
+def sym_spike(pen):
+    pts = []
+    for i in range(16):
+        r = 44 if i % 2 == 0 else 22
+        a = i * math.pi / 8
+        pts.append((math.cos(a) * r, math.sin(a) * r))
+    pen.poly(pts)
+    pen.circle(0, 0, 10, fill=0)
+
+
+def symbol_for(kind, n=None):
+    table = {'counter': sym_reverse, 'ban': sym_ban, 'dodge': sym_bolt, 'discard': sym_discard,
+             'verdict': sym_wheel, 'deatheye': sym_eye, 'laststand': sym_flame}
+    if kind == 'num':
+        return lambda p: sym_pips(p, n)
+    if kind in ('d2', 'd4', 'd6', 'd10'):
+        return lambda p: sym_draw(p, int(kind[1:]))
+    if kind in ('parry4', 'parry8'):
+        return lambda p: sym_parry(p, int(kind[5:]))
+    return table[kind]
+
+
+def card(color, kind, n=None, wild=False, legend=False, seed=0):
+    img = ground(color, seed, wild)
+    out = img.convert('RGBA')
+    frame = rounded_mask((0, 0, CW - 1, CH - 1), 34 * S)
+    lens = (CW * .14, CH * .25, CW * .86, CH * .75)
+    out = glass_lens(img, lens, 64 * S, tint=(255, 255, 255) if not wild else (90, 90, 110), tint_a=.18 if not wild else .22)
+    draw = symbol_for(kind, n)
+    pen = Pen(CW / 2, CH / 2, CW * .62)
+    draw(pen)
+    emboss(out, pen.m, glow=color if not wild else (255, 255, 255))
+    for (cx, cy) in ((CW * .17, CH * .1), (CW * .83, CH * .9)):
+        pill = (cx - 34 * S, cy - 26 * S, cx + 34 * S, cy + 26 * S)
+        out = glass_lens(out.convert('RGB'), pill, 22 * S, tint_a=.2, blur=8)
+        small = Pen(cx, cy, 52 * S)
+        draw(small)
+        emboss(out, small.m)
     if legend:
-        for i in range(12):
-            a = i * math.pi / 6
-            x, y = W * S / 2 + math.cos(a) * 150 * S, H * S / 2 + math.sin(a) * 210 * S
-            d.regular_polygon((x, y, 9 * S), 4, rotation=45, fill=GOLD)
-    corners(img, label if key != 'deatheye' else '眼', PAPER)
-    save(img, f'w-{key}')
+        out.alpha_composite(rim((10 * S, 10 * S, CW - 10 * S, CH - 10 * S), 28 * S, 4 * S))
+        gold = Image.new('RGBA', (CW, CH), (255, 214, 102, 0))
+        ring = Image.new('L', (CW, CH), 0)
+        ImageDraw.Draw(ring).rounded_rectangle((6 * S, 6 * S, CW - 6 * S, CH - 6 * S), radius=30 * S, outline=255, width=6 * S)
+        gold.putalpha(ring.filter(ImageFilter.GaussianBlur(2 * S)))
+        out.alpha_composite(gold)
+    out.alpha_composite(rim((2 * S, 2 * S, CW - 2 * S, CH - 2 * S), 32 * S, 3 * S, .8))
+    final = Image.new('RGB', (CW, CH), (242, 242, 247))
+    final.paste(out.convert('RGB'), (0, 0), frame)
+    return final.resize((W, H), Image.LANCZOS)
 
 
 def back():
-    img = base((52, 32, 92))
-    d = ImageDraw.Draw(img)
+    img = ground((88, 86, 214), 99, wild=True)
+    out = img.convert('RGBA')
     for i, c in enumerate(WILD):
-        r = (150 - i * 30) * S
-        cx, cy = W * S / 2, H * S / 2
-        d.regular_polygon((cx, cy, r), 6, rotation=0, outline=c, width=8 * S)
-    layer = Image.new('RGBA', img.size, (0, 0, 0, 0))
-    ImageDraw.Draw(layer).ellipse((W * S * 0.08, H * S * 0.36, W * S * 0.92, H * S * 0.64), fill=(232, 49, 63, 255), outline=PAPER + (255,), width=6 * S)
-    img.alpha_composite(layer.rotate(-18, resample=Image.BICUBIC, center=(W * S / 2, H * S / 2)))
-    text_center(d, (W * S / 2, H * S * 0.47), 'NO MERCY', fit('NO MERCY', TITLE, 250, 80, 70), (255, 229, 112), stroke=5 * S)
-    text_center(d, (W * S / 2, H * S * 0.56), '连锁版', font(TITLE, 40), PAPER, stroke=4 * S)
-    save(img, 'back')
+        r = (150 - i * 32) * S
+        layer = Image.new('RGBA', (CW, CH), (0, 0, 0, 0))
+        pts = [(CW / 2 + math.cos(math.radians(60 * k + 30)) * r, CH / 2 + math.sin(math.radians(60 * k + 30)) * r) for k in range(6)]
+        ImageDraw.Draw(layer).polygon(pts, outline=c + (255,), width=7 * S)
+        out.alpha_composite(layer.filter(ImageFilter.GaussianBlur(3 * S)))
+        out.alpha_composite(layer)
+    lens = (CW / 2 - 70 * S, CH / 2 - 70 * S, CW / 2 + 70 * S, CH / 2 + 70 * S)
+    out = glass_lens(out.convert('RGB'), lens, 70 * S, tint_a=.12)
+    pen = Pen(CW / 2, CH / 2, 140 * S)
+    for i in range(4):
+        a = math.radians(i * 90 + 45)
+        pen.circle(math.cos(a) * 18, math.sin(a) * 18, 12)
+    emboss(out, pen.m, glow=(255, 255, 255))
+    out.alpha_composite(rim((2 * S, 2 * S, CW - 2 * S, CH - 2 * S), 32 * S, 3 * S, .8))
+    final = Image.new('RGB', (CW, CH), (242, 242, 247))
+    final.paste(out.convert('RGB'), (0, 0), rounded_mask((0, 0, CW - 1, CH - 1), 34 * S))
+    return final.resize((W, H), Image.LANCZOS)
 
 
-def coin(name, label, rim, face):
-    size = (459 * 2, 450 * 2)
-    img = Image.new('RGB', size, PAPER)
-    d = ImageDraw.Draw(img)
-    cx, cy, r = size[0] / 2, size[1] / 2, 410
-    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=rim, outline=INK, width=10)
-    d.ellipse((cx - r * .82, cy - r * .82, cx + r * .82, cy + r * .82), fill=face, outline=INK, width=6)
-    fnt = ImageFont.truetype(TITLE, 230)
-    box = d.textbbox((0, 0), label, font=fnt, stroke_width=10)
-    d.text((cx - (box[0] + box[2]) / 2, cy - (box[1] + box[3]) / 2), label, font=fnt, fill=PAPER, stroke_width=10, stroke_fill=INK)
-    img.resize((459, 450), Image.LANCZOS).save(OUT / f'{name}.jpg', quality=90)
+def coin(name, color, symbol):
+    global CW, CH
+    saved = CW, CH
+    CW = CH = 900
+    img = ground(color, 7)
+    out = glass_lens(img, (60, 60, 840, 840), 390, tint_a=.14)
+    pen = Pen(450, 450, 560)
+    symbol(pen)
+    emboss(out, pen.m, glow=(255, 255, 255))
+    mask = Image.new('L', (900, 900), 0)
+    ImageDraw.Draw(mask).ellipse((40, 40, 860, 860), fill=255)
+    final = Image.new('RGB', (900, 900), (242, 242, 247))
+    final.paste(out.convert('RGB'), (0, 0), mask)
+    final.resize((459, 450), Image.LANCZOS).save(OUT / f'{name}.jpg', quality=90)
+    CW, CH = saved
 
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    for c in COLORS:
+    seed = 0
+    for c, rgb in COLORS.items():
         for n in range(11):
-            colored_card(c, str(n), str(n))
-        for key, label in COLORED.items():
-            colored_card(c, key, label)
-    for key, label in WILDS.items():
-        wild_card(key, label)
-    back()
-    coin('coin-mercy', '仁慈', GOLD, (232, 160, 40))
-    coin('coin-malice', '邪恶', (120, 90, 200), (60, 36, 110))
+            seed += 1
+            card(rgb, 'num', n, seed=seed).save(OUT / f'{c}{n}.jpg', quality=90)
+        for kind in ('counter', 'ban', 'dodge', 'd2', 'd4', 'discard'):
+            seed += 1
+            card(rgb, kind, seed=seed).save(OUT / f'{c}-{kind}.jpg', quality=90)
+    for kind in ('d6', 'd10', 'parry4', 'parry8', 'verdict', 'discard', 'laststand', 'deatheye'):
+        seed += 1
+        card((88, 86, 214), kind, wild=True, legend=kind in ('laststand', 'deatheye'), seed=seed).save(OUT / f'w-{kind}.jpg', quality=90)
+    back().save(OUT / 'back.jpg', quality=90)
+    coin('coin-mercy', (255, 159, 10), sym_heart)
+    coin('coin-malice', (175, 82, 222), sym_spike)
     print('wrote', len(list(OUT.glob('*.jpg'))), 'images to', OUT)
 
 
