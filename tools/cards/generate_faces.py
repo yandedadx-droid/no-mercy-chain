@@ -196,7 +196,7 @@ PIPS = {
     7: [(-1, -1), (1, -1), (-1, 0), (0, 0), (1, 0), (-1, 1), (1, 1)],
     8: [(-1, -1), (0, -1), (1, -1), (-1, 0), (1, 0), (-1, 1), (0, 1), (1, 1)],
     9: [(x, y) for y in (-1, 0, 1) for x in (-1, 0, 1)],
-    10: [(-1, -1.5), (1, -1.5), (-1, -.5), (1, -.5), (0, -1), (0, 1), (-1, .5), (1, .5), (-1, 1.5), (1, 1.5)],
+    10: [(x, y) for y in (-1.6, -.8, 0, .8, 1.6) for x in (-.62, .62)],
 }
 
 
@@ -323,33 +323,34 @@ def symbol_for(kind, n=None):
     return table[kind]
 
 
+def index_box(i):
+    return (CW * .05, CH * .035, CW * .47, CH * .305) if i == 0 else (CW * .53, CH * .695, CW * .95, CH * .965)
+
+
 def card(color, kind, n=None, wild=False, legend=False, seed=0):
     img = ground(color, seed, wild)
-    out = img.convert('RGBA')
-    frame = rounded_mask((0, 0, CW - 1, CH - 1), 34 * S)
-    lens = (CW * .14, CH * .25, CW * .86, CH * .75)
-    out = glass_lens(img, lens, 64 * S, tint=(255, 255, 255) if not wild else (90, 90, 110), tint_a=.18 if not wild else .22)
     draw = symbol_for(kind, n)
-    pen = Pen(CW / 2, CH / 2, CW * .62)
+    lens = (CW * .2, CH * .35, CW * .8, CH * .65)
+    out = glass_lens(img, lens, 54 * S, tint=(255, 255, 255) if not wild else (90, 90, 110), tint_a=.18 if not wild else .22)
+    pen = Pen(CW / 2, CH / 2, CW * .44)
     draw(pen)
     emboss(out, pen.m, glow=color if not wild else (255, 255, 255))
-    for (cx, cy) in ((CW * .17, CH * .1), (CW * .83, CH * .9)):
-        pill = (cx - 34 * S, cy - 26 * S, cx + 34 * S, cy + 26 * S)
-        out = glass_lens(out.convert('RGB'), pill, 22 * S, tint_a=.2, blur=8)
-        small = Pen(cx, cy, 52 * S)
-        draw(small)
-        emboss(out, small.m)
+    for i in (0, 1):
+        box = index_box(i)
+        out = glass_lens(out.convert('RGB'), box, 26 * S, tint_a=.24, blur=10)
+        cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+        mark = Pen(cx, cy, (box[2] - box[0]) * .92)
+        draw(mark)
+        m = mark.m.rotate(180, center=(cx, cy)) if i else mark.m
+        emboss(out, m, glow=color if not wild else (255, 255, 255))
     if legend:
-        out.alpha_composite(rim((10 * S, 10 * S, CW - 10 * S, CH - 10 * S), 28 * S, 4 * S))
         gold = Image.new('RGBA', (CW, CH), (255, 214, 102, 0))
         ring = Image.new('L', (CW, CH), 0)
-        ImageDraw.Draw(ring).rounded_rectangle((6 * S, 6 * S, CW - 6 * S, CH - 6 * S), radius=30 * S, outline=255, width=6 * S)
+        ImageDraw.Draw(ring).rounded_rectangle((7 * S, 7 * S, CW - 7 * S, CH - 7 * S), radius=20 * S, outline=255, width=6 * S)
         gold.putalpha(ring.filter(ImageFilter.GaussianBlur(2 * S)))
         out.alpha_composite(gold)
-    out.alpha_composite(rim((2 * S, 2 * S, CW - 2 * S, CH - 2 * S), 32 * S, 3 * S, .8))
-    final = Image.new('RGB', (CW, CH), (242, 242, 247))
-    final.paste(out.convert('RGB'), (0, 0), frame)
-    return final.resize((W, H), Image.LANCZOS)
+    out.alpha_composite(rim((3 * S, 3 * S, CW - 3 * S, CH - 3 * S), 21 * S, 3 * S, .8))
+    return out.convert('RGB').resize((W, H), Image.LANCZOS)
 
 
 def back():
@@ -369,10 +370,8 @@ def back():
         a = math.radians(i * 90 + 45)
         pen.circle(math.cos(a) * 18, math.sin(a) * 18, 12)
     emboss(out, pen.m, glow=(255, 255, 255))
-    out.alpha_composite(rim((2 * S, 2 * S, CW - 2 * S, CH - 2 * S), 32 * S, 3 * S, .8))
-    final = Image.new('RGB', (CW, CH), (242, 242, 247))
-    final.paste(out.convert('RGB'), (0, 0), rounded_mask((0, 0, CW - 1, CH - 1), 34 * S))
-    return final.resize((W, H), Image.LANCZOS)
+    out.alpha_composite(rim((3 * S, 3 * S, CW - 3 * S, CH - 3 * S), 21 * S, 3 * S, .8))
+    return out.convert('RGB').resize((W, H), Image.LANCZOS)
 
 
 def coin(name, color, symbol):
