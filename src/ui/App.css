@@ -154,16 +154,16 @@ aside { padding: 14px; display: flex; flex-direction: column; gap: 12px; min-hei
 }
 .hand-card:last-child { flex-shrink: 0; }
 .hand-card:is([data-inspected="true"],:focus-visible) { z-index: 1; }
-.hand-card[data-legal="true"] { --lift: -16px; z-index: 2; }
-.hand-card[data-legal="true"]:is([data-inspected="true"],:focus-visible) { z-index: 3; }
+.hand-card[data-legal="true"] { --lift: -16px; }
+.hand-card:is([data-inspected="true"],[data-hovered],:focus-visible) { z-index: 4; }
 .hand-card::before { content: ''; position: absolute; inset: var(--lift) 0 0; }
 .hand-card .face {
-  width: 100%; height: calc(var(--card-width) * 512 / 330); object-fit: cover; object-position: left;
+  width: var(--card-width); max-width: none; height: calc(var(--card-width) * 512 / 330); object-fit: fill;
   pointer-events: none; translate: 0 var(--lift);
   transition: scale .14s ease-out;
 }
 .hand-card::after {
-  content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: 7%; opacity: 0;
+  content: ''; position: absolute; inset: 0 auto 0 0; width: var(--card-width); height: calc(var(--card-width) * 512 / 330); pointer-events: none; border-radius: 7%; opacity: 0;
   translate: 0 var(--lift);
   background: linear-gradient(112deg, transparent 22%, rgba(255,255,255,.34) 48%, transparent 70%);
   background-size: 220% 190%; background-position: var(--shine-x, 50%) var(--shine-y, 50%);
@@ -605,7 +605,7 @@ button:not(.hand-card):enabled:active { transform: translateY(2px); box-shadow: 
   .table-page .hand { --card-width:clamp(80px,11.75vh,134px); min-width:0; padding:15px 4px 5px; }
   .hand-card { --slot:calc(var(--i) / max(1,var(--hand-size,10) - 1)); }
   .table-page .hand-card { rotate:calc((var(--slot) - .5)*3deg); translate:0 calc(abs(var(--slot) - .5)*4px); }
-  .table-page .hand-card .face { object-fit:cover; object-position:left top; }
+  .table-page .hand-card .face { object-fit:fill; }
   .skip-to-decision { position:absolute; top:0; right:90px; z-index:4; height:36px;
     padding:.25em .8em; background:var(--paper); border:var(--edge); }
   .table-page .table-tools .audio-panel { inset:48px 2vw max(34vh,240px) auto; max-height:calc(100dvh - max(34vh,240px) - 50px); }

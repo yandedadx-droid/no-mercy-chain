@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageChops, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'public' / 'cards'
@@ -15,6 +15,7 @@ CW, CH = W * S, H * S
 COLORS = {'r': (255, 59, 48), 'y': (255, 204, 0), 'g': (52, 199, 89), 'b': (0, 122, 255)}
 WILD = [(255, 59, 48), (255, 204, 0), (52, 199, 89), (0, 122, 255)]
 INK = (28, 28, 30)
+NUM_FONT = str(ROOT / 'public' / 'fonts' / 'NotoSansSC.subset.woff2')
 
 
 def mix(a, b, t):
@@ -177,6 +178,24 @@ class Pen:
         self.m = ImageChops.lighter(self.m, layer)
         self.d = ImageDraw.Draw(self.m)
 
+    def text(self, label, height=78, width=86):
+        size = int(height * self.u)
+        while size > 8:
+            fnt = ImageFont.truetype(NUM_FONT, size)
+            fnt.set_variation_by_axes([820])
+            box = self.d.textbbox((0, 0), label, font=fnt)
+            if box[2] - box[0] <= width * self.u and box[3] - box[1] <= height * self.u:
+                break
+            size -= 4
+        box = self.d.textbbox((0, 0), label, font=fnt)
+        x = self.cx - (box[0] + box[2]) / 2
+        y = self.cy - (box[1] + box[3]) / 2
+        self.d.text((x, y), label, font=fnt, fill=255)
+        if label in ('6', '9'):
+            w = (box[2] - box[0]) * .82
+            top = self.cy + (box[3] - box[1]) / 2 + 5 * self.u
+            self.d.rounded_rectangle((self.cx - w / 2, top, self.cx + w / 2, top + 7 * self.u), radius=3 * self.u, fill=255)
+
     def arc(self, x, y, r, start, end, width):
         a, b = self.p(x - r, y - r)
         c, d = self.p(x + r, y + r)
@@ -323,6 +342,16 @@ def symbol_for(kind, n=None):
     return table[kind]
 
 
+def label_for(kind, n):
+    if kind == 'num':
+        return str(n)
+    if kind in ('d2', 'd4', 'd6', 'd10'):
+        return '+' + kind[1:]
+    if kind in ('parry4', 'parry8'):
+        return '+' + kind[5:]
+    return None
+
+
 def index_box(i):
     return (CW * .05, CH * .035, CW * .47, CH * .305) if i == 0 else (CW * .53, CH * .695, CW * .95, CH * .965)
 
@@ -332,15 +361,22 @@ def card(color, kind, n=None, wild=False, legend=False, seed=0):
     draw = symbol_for(kind, n)
     lens = (CW * .2, CH * .35, CW * .8, CH * .65)
     out = glass_lens(img, lens, 54 * S, tint=(255, 255, 255) if not wild else (90, 90, 110), tint_a=.18 if not wild else .22)
+    label = label_for(kind, n)
     pen = Pen(CW / 2, CH / 2, CW * .44)
-    draw(pen)
+    if kind == 'num':
+        pen.text(label, height=80, width=92)
+    else:
+        draw(pen)
     emboss(out, pen.m, glow=color if not wild else (255, 255, 255))
     for i in (0, 1):
         box = index_box(i)
         out = glass_lens(out.convert('RGB'), box, 26 * S, tint_a=.24, blur=10)
         cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
         mark = Pen(cx, cy, (box[2] - box[0]) * .92)
-        draw(mark)
+        if label:
+            mark.text(label, height=76, width=88)
+        else:
+            draw(mark)
         m = mark.m.rotate(180, center=(cx, cy)) if i else mark.m
         emboss(out, m, glow=color if not wild else (255, 255, 255))
     if legend:

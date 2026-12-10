@@ -35,7 +35,7 @@ npm run dev
 
 ## 资源与许可
 
-- **牌面**：Liquid Glass 风格，无文字，全部为原创程序绘制的视觉符号（`tools/cards/generate_faces.py`），不含任何第三方图片。
+- **牌面**：Liquid Glass 风格，数字加视觉符号（无文字说明），全部为原创程序绘制（`tools/cards/generate_faces.py`），不含任何第三方图片。
 - **音乐与音效**：程序合成（`tools/audio/`）；New World Overdrive 电台重编德沃夏克《自新大陆》Largo 主题（公有领域）；Filter Disco 电台采样自作者提供的开源参考音乐。
 - **英文语音**：Kokoro-82M（Apache-2.0）经 kokoro-onnx（MIT）生成。
 - **字体**：得意黑 Smiley Sans、Noto Sans SC，SIL OFL 1.1（`public/fonts/LICENSES/`）。
