@@ -4,7 +4,7 @@
 
 ## 1. 卡牌牌面
 
-全部牌面（79 张，含牌背与两枚硬币）由 `tools/cards/generate_faces.py` 程序绘制，原创美术，不含任何第三方图片；字体为项目自带的 SIL OFL 字体子集。重新生成：`python tools/cards/generate_faces.py`（需要 Pillow）。
+全部牌面（79 张，含牌背与两枚硬币）由 `tools/cards/render_cards.mjs` 原创渲染：HTML/CSS 版式经 Chromium 截图出 JPG；图标取自游戏界面的 `src/ui/icons/Icon.tsx`，数字用项目自带的 Noto Sans SC（SIL OFL）。重新生成：`node tools/cards/render_cards.mjs`。
 
 ## 2. 纹理与字体
 
