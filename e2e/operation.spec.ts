@@ -12,11 +12,11 @@ async function start(page: Page, seed = 100) {
   return page.getByTestId('hand');
 }
 
-async function deal(page: Page, seed = 100) {
-  const hand = await start(page, seed);
+async function carryDeal(page: Page) {
+  const hand = await start(page, 148);
   await expect(page.locator('.decision[data-request="play"]')).toBeVisible();
-  await hand.getByRole('button', {name:'红 5',exact:true}).click();
-  await expect.poll(() => logCount(page,'你 打出 红 5')).toBe(1);
+  await hand.getByRole('button',{name:'绿 9',exact:true}).click();
+  await expect.poll(() => logCount(page,'你 打出 绿 9')).toBe(1);
   await expect(page.locator('.decision[data-request="play"]')).toBeVisible();
   return hand;
 }
@@ -37,35 +37,37 @@ test('T-035 单击彩色牌直接打出，不再需要确认', async ({page}) =>
 
 test('T-035 黑牌先选中，再点高亮彩色牌带出', async ({page}) => {
   await page.setViewportSize({width:1280,height:720});
-  const hand = await deal(page);
-  const eye = hand.getByRole('button',{name:'死亡之眼',exact:true}).first();
-  const id = await eye.getAttribute('data-card-id');
-  await eye.click();
+  const hand = await carryDeal(page);
+  const wild = hand.getByRole('button',{name:'黑 +6',exact:true}).first();
+  const id = await wild.getAttribute('data-card-id');
+  await wild.click();
   await expect(page.locator('.decision')).toHaveAttribute('data-carry-main',id!);
-  await expect(eye).toHaveAttribute('data-selected','true');
+  await expect(wild).toHaveAttribute('data-selected','true');
   await expect(page.locator('.option-row[data-selected]')).toHaveCount(1);
   await mkdir(shots,{recursive:true});
   await page.screenshot({path:shots + '/black-selected.png', fullPage:true});
   await hand.getByRole('button',{name:'蓝 0',exact:true}).first().click();
-  await expect.poll(() => logCount(page,'你 打出 死亡之眼，带 蓝 0')).toBe(1);
+  await expect.poll(() => logCount(page,'你 打出 黑 +6，带 蓝 0')).toBe(1);
 });
 
-test('T-035 黑牌连点两次单出，再按 1–4 选颜色', async ({page}) => {
+test('T-035 可带牌的黑牌连点两次单出，再按 1–4 选颜色', async ({page}) => {
   await page.setViewportSize({width:1280,height:720});
-  const hand = await deal(page);
-  const eye = hand.getByRole('button',{name:'死亡之眼',exact:true}).first();
-  await eye.click();
+
+  const hand = await carryDeal(page);
+  const wild = hand.getByRole('button',{name:'黑 +6',exact:true}).first();
+  await wild.click();
   await expect(page.locator('.decision')).toHaveAttribute('data-carry-main');
-  await eye.click();
-  await expect.poll(() => logCount(page,'你 打出 死亡之眼')).toBe(1);
+  await wild.click();
+  await expect.poll(() => logCount(page,'你 打出 黑 +6')).toBe(1);
   const colour = page.locator('.decision[data-request="color"]');
   await expect(colour).toBeVisible();
   const tiles = colour.locator('.color-tile');
   await expect(tiles).toHaveCount(4);
   for (const tile of await tiles.all()) {
     const box = (await tile.boundingBox())!;
-    expect(box.width).toBeGreaterThan(90);
-    expect(box.height).toBeGreaterThan(60);
+
+    expect(box.width).toBeGreaterThan(72);
+    expect(box.height).toBeGreaterThan(72);
   }
   await mkdir(shots,{recursive:true});
   await page.screenshot({path:shots + '/color-picker.png', fullPage:true});
@@ -150,7 +152,7 @@ test('T-035 黑弃弃同色牌默认全选，可取消后再确认', async ({pag
 
 test('T-035 黑牌带牌组合显示在右侧，并在右下角给出近似胜率', async ({page}) => {
   await page.setViewportSize({width:1280,height:720});
-  await deal(page);
+  await carryDeal(page);
   const carries = page.locator('.option-row[data-carry-id]');
   await expect(carries.first()).toBeVisible();
   const badges = carries.locator('.win-rate');
@@ -159,5 +161,5 @@ test('T-035 黑牌带牌组合显示在右侧，并在右下角给出近似胜�
   await expect.poll(async () => (await badges.allTextContents()).filter(text => /^≈ \d+%$/.test(text)).length)
     .toBeGreaterThan(0);
   await carries.last().click();
-  await expect.poll(() => logCount(page,/你 打出 死亡之眼，带 /,false)).toBe(1);
+  await expect.poll(() => logCount(page,/你 打出 黑 \+6，带 /,false)).toBe(1);
 });

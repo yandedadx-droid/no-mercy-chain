@@ -37,3 +37,8 @@ tools/ai/runs/
 
 # local Python env for tools/audio
 .venv/
+
+# desktop build
+desktop/node_modules/
+desktop/game/
+desktop/release/

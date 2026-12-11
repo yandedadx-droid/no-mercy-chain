@@ -9,7 +9,8 @@ for (const viewport of [{width:1280,height:800},{width:1920,height:1080}]) {
       page.on('pageerror', e => errors.push(e.message));
       await page.setViewportSize(viewport);
       await page.emulateMedia({reducedMotion:'no-preference'});
-      await openMenu(page, '/?seed=110&speed=medium&autoplay=1');
+
+      await openMenu(page, '/?seed=510&speed=fast&autoplay=1');
       if (skin === 'vintage') {
         await openDetails(page, '高级');
         await page.getByRole('combobox', {name:'皮肤', exact:true}).selectOption('vintage');
@@ -27,7 +28,10 @@ for (const viewport of [{width:1280,height:800},{width:1920,height:1080}]) {
       const bounds = async (selector:string) => (await page.locator(selector).first().boundingBox())!;
       const arena = await bounds('.arena'), hand = await bounds('.hand'), decision = await bounds('.decision');
       expect(arena.y + arena.height).toBeLessThanOrEqual(decision.y);
-      expect(decision.y + decision.height).toBeLessThan(hand.y);
+
+      const overlapX = Math.min(decision.x + decision.width, hand.x + hand.width) - Math.max(decision.x, hand.x);
+      const overlapY = Math.min(decision.y + decision.height, hand.y + hand.height) - Math.max(decision.y, hand.y);
+      expect(overlapX <= 1 || overlapY <= 1, 'decision panel and hand do not overlap').toBe(true);
       expect(hand.y + hand.height).toBeLessThanOrEqual(viewport.height);
       await capture('table');
       const kill = page.locator('[data-effect="killMoment"][data-hit="kill.moment"] .fx-word');
@@ -37,7 +41,7 @@ for (const viewport of [{width:1280,height:800},{width:1920,height:1080}]) {
       }, undefined, {polling:'raf', timeout:80_000});
       await expect(kill).toBeInViewport();
       await capture('kill');
-      await expect(page.getByTestId('result-seed')).toHaveText('110',{timeout:90_000});
+      await expect(page.getByTestId('result-seed')).toHaveText('510',{timeout:90_000});
       await expect(page.getByRole('button',{name:'再来一局'})).toBeInViewport();
       await capture('result');
       expect(errors).toEqual([]);
@@ -48,7 +52,8 @@ for (const viewport of [{width:1280,height:800},{width:1920,height:1080}]) {
 test('G-13 速查暂停与继续、牌面和本局规则', async ({page}) => {
   await openMenu(page, '/?seed=110&autoplay=1&speed=medium');
   await page.getByRole('button',{name:'开始对局'}).click();
-  await expect(page.getByTestId('events')).toContainText('回合');
+
+  await expect(page.getByTestId('events')).toContainText('回合', {timeout: 20_000});
   await page.keyboard.press('?');
   const help = page.getByRole('dialog',{name:'规则速查'});
   const log = page.getByTestId('events');

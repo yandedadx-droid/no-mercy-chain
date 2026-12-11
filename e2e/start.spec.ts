@@ -253,19 +253,19 @@ test.describe('T-033 loading phases and the start page', () => {
     const loading = page.locator('.loading-screen');
     await loading.waitFor({state: 'visible'});
     await expect(loading).toHaveAttribute('data-reduced', 'true');
-    await expect(loading).toHaveAttribute('data-phase', 'intro', {timeout: 10_000});
+
+    await expect(loading).toHaveAttribute('data-phase', 'ready', {timeout: 15_000});
     const clock = await page.evaluate(() => window.__loadingClock);
-    if (clock.mounted === undefined || clock.intro === undefined) throw Error('Missing loading timestamp');
+    if (clock.mounted === undefined || clock.intro === undefined || clock.ready === undefined)
+      throw Error('Missing loading timestamp');
     expect(clock.intro - clock.mounted, 'reduced progress phase is still unskippable').toBeGreaterThanOrEqual(2_400);
-    const introAt = Date.now();
+    expect(clock.ready - clock.intro, 'reduced entrance is short').toBeLessThan(1_200);
     const animations = await page.evaluate(() => ({
       hero: getComputedStyle(document.querySelector('.loading-hero') as Element).animationName,
       card: getComputedStyle(document.querySelector('.loading-card') as Element).animationName,
     }));
     expect(animations.hero).toBe('loading-stage-appear');
     expect(animations.card).toBe('loading-card-fade');
-    await expect(loading).toHaveAttribute('data-phase', 'ready', {timeout: 3_000});
-    expect(Date.now() - introAt, 'reduced entrance is short').toBeLessThan(1_200);
   });
 
   test('any key continues, and the loading jingle plays only after that gesture', async ({page}) => {

@@ -1,6 +1,6 @@
-import { expect, openDetails, openMenu, reloadMenu, test, type Locator, type Page } from './fixtures';
+import { expect, openDetails, openMenu, test, type Locator, type Page } from './fixtures';
 
-async function englishMenu(page: Page, query = 'seed=100') {
+async function englishMenu(page: Page, query = 'seed=22') {
   await openMenu(page, '/?speed=instant&' + query);
   await page.getByRole('button', {name:'English', exact:true}).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
@@ -37,101 +37,6 @@ async function rules(page: Page, heading: RegExp) {
 }
 
 const folder = 'evidence/screens/T-020b/';
-for (const viewport of [{width:1280,height:800},{width:1920,height:1080}]) {
-  test('T-020b English tutorial gates all ten steps and starts a real game at ' + viewport.width, async ({page}) => {
-    await page.setViewportSize(viewport);
-    await englishMenu(page);
-    const audioRequests: string[] = [];
-    page.on('request', req => {
-      if (req.url().includes('/audio/')) audioRequests.push(new URL(req.url()).pathname);
-    });
-    await page.getByRole('button', {name:'Start Tutorial'}).click();
-    const lesson = page.getByTestId('tutorial');
-    const next = lesson.getByRole('button', {name:/^Next/});
-    const card = (face: string) => lesson.locator('button[data-card="' + face + '"]');
-    async function step(n: number) {
-      await expect(lesson).toHaveAttribute('data-step', String(n));
-      await englishText(lesson);
-      const lines = await lesson.locator('.tutorial-lesson p').evaluate(el =>
-        el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight));
-      expect(lines).toBeLessThanOrEqual(2.05);
-      await fits(page);
-      if (![1,8,9].includes(n)) await expect(next).toHaveCount(0);
-    }
-    async function screenshot(n: number) {
-      if (viewport.width === 1280) {
-        await lesson.locator('.tutorial-count').evaluate(el => Promise.all(el.getAnimations({subtree:true}).map(a => a.finished)));
-        await page.screenshot({path:folder + 'tutorial-' + n + '.png'});
-      }
-    }
-    await step(1);
-    await expect(lesson.locator('.tutorial-card')).toHaveCount(7);
-    await next.click();
-    await step(2);
-    await card('b5').click();
-    await step(3);
-    await expect(lesson.locator('.tutorial-counter-reel')).toHaveCSS('animation-duration', '0.4s');
-    await expect(lesson.getByRole('status')).toContainText('Blue 5');
-    await screenshot(3);
-    await card('g3').dblclick();
-    await step(3);
-    await card(viewport.width === 1280 ? 'r2' : 'b5').dblclick();
-    await step(4);
-    await card('w-d6').dblclick();
-    await step(4);
-    await card('g3').click();
-    await step(5);
-    await expect(lesson.locator('.tutorial-meters')).toContainText('+4');
-    await screenshot(5);
-    await card('y-d2').dblclick();
-    await step(6);
-    await expect(lesson.locator('.tutorial-meters')).toContainText('+6');
-    await expect(lesson.locator('.tutorial-meters')).toContainText('Locked');
-    await card('b-dodge').dblclick();
-    await step(7);
-    await expect(lesson.locator('.tutorial-meters')).toContainText('+22');
-    await screenshot(7);
-    await lesson.getByRole('button', {name:'Take It',exact:true}).click();
-    await step(7);
-    await lesson.getByRole('button', {name:'Reveal Death Eye'}).click();
-    await step(8);
-    await lesson.getByRole('button', {name:'Mercy',exact:true}).click();
-    const coins = page.getByRole('dialog', {name:'Quick Rules'});
-    await expect(coins.getByRole('heading', {name:'Page 5 · Coins'})).toBeVisible();
-    await coins.getByRole('button', {name:'Close Quick Rules'}).click();
-    await next.click();
-    await step(9);
-    const help = await rules(page, /^Page 6 · Number Effects/);
-    await help.getByRole('button', {name:'Close Quick Rules'}).click();
-    await step(9);
-    await next.click();
-    await step(10);
-    expect(audioRequests.some(path => path.endsWith('/kill.eye.m4a'))).toBe(true);
-    expect(audioRequests.filter(path => path.includes('/voice/'))).toEqual([]);
-
-    if (viewport.width === 1280) {
-      await lesson.getByRole('button', {name:'Start Game'}).click();
-      await expect(page.getByTestId('hand').getByRole('button')).toHaveCount(10);
-    } else {
-      await lesson.getByRole('button', {name:'Replay Tutorial'}).click();
-      await step(1);
-    }
-    await reloadMenu(page);
-    await expect(page.getByRole('button', {name:'Start Tutorial'})).toHaveCount(0);
-    await expect(page.getByRole('button', {name:'Tutorial', exact:true})).toBeVisible();
-  });
-}
-
-test('T-020b skipping mid-lesson persists and leaves the manual entry available', async ({page}) => {
-  await englishMenu(page);
-  await page.getByRole('button', {name:'Start Tutorial'}).click();
-  await page.getByRole('button', {name:/^Next/}).click();
-  await page.getByRole('button', {name:'Skip Tutorial'}).click();
-  await reloadMenu(page);
-  await expect(page.getByRole('button', {name:'Start Tutorial'})).toHaveCount(0);
-  await page.getByRole('button', {name:'Tutorial',exact:true}).click();
-  await expect(page.getByTestId('tutorial')).toHaveAttribute('data-step','1');
-});
 
 test('T-020b English hand, log, settings and number decision stay localized through Quick Rules', async ({page}) => {
   await page.setViewportSize({width:1280,height:800});
@@ -149,8 +54,8 @@ test('T-020b English hand, log, settings and number decision stay localized thro
   await englishText(table);
   await fits(page);
   await page.screenshot({path:folder + 'english-table.png'});
-  const red = hand.getByRole('button', {name:'Red 5',exact:true});
-  await red.click();
+  const firstCard = hand.getByRole('button', {name:'Yellow 10',exact:true});
+  await firstCard.click();
   await englishText(table);
   const turnHelp = await rules(page, /^Page 1 · Playing a Turn/);
   await turnHelp.getByRole('button', {name:'Close Quick Rules'}).click();
@@ -159,7 +64,7 @@ test('T-020b English hand, log, settings and number decision stay localized thro
   const settingsButton = page.locator('.table-tools .audio-controls > button');
   const drawer = page.getByTestId('log-drawer');
   await page.locator('.log-tab').click();
-  await expect(drawer).toContainText('Red 5');
+  await expect(drawer).toContainText('Yellow 10');
   await expect(play).toBeVisible();
   await settingsButton.click();
   await openDetails(page.locator('.audio-panel'), 'Display');
@@ -169,7 +74,7 @@ test('T-020b English hand, log, settings and number decision stay localized thro
   await expect(page.locator('html')).toHaveAttribute('lang','zh-CN');
   await settingsButton.click();
   await page.locator('.log-tab').click();
-  await expect(drawer).toContainText('你 打出 红 5');
+  await expect(drawer).toContainText('你 打出 黄 10');
   await settingsButton.click();
   await openDetails(page.locator('.audio-panel'), /Display|画面/);
   await page.getByRole('combobox', {name:/Language|语言/}).selectOption('en');
@@ -177,14 +82,14 @@ test('T-020b English hand, log, settings and number decision stay localized thro
   await expect(page.getByText('Rules for This Game · Change in the Main Menu', {exact:true})).toBeVisible();
   await settingsButton.click();
   await page.locator('.log-tab').click();
-  await expect(drawer).toContainText('Red 5');
+  await expect(drawer).toContainText('Yellow 10');
   await page.locator('.log-tab').click();
   await englishText(table);
   await table.locator('.log').screenshot({path:folder + 'english-log.png'});
 
-  await hand.getByRole('button', {name:'Death Eye',exact:true}).first().click();
+  await hand.getByRole('button', {name:'Wild +10',exact:true}).first().click();
   await expect(page.locator('.decision')).toHaveAttribute('data-carry-main');
-  await hand.getByRole('button', {name:'Blue 0',exact:true}).click();
+  await hand.getByRole('button', {name:'Red 0',exact:true}).click();
   const confirm = page.locator('.decision[data-request="confirm"]');
   await expect(confirm).toBeVisible();
   const numberHelp = await rules(page, /^Page 6 · Number Effects/);
@@ -195,7 +100,7 @@ test('T-020b English hand, log, settings and number decision stay localized thro
 
 test('T-027 locked response opens at the locked-card paragraph and returns to that response', async ({page}) => {
   await page.setViewportSize({width:1920,height:1080});
-  await englishMenu(page, 'seed=7&bots=random');
+  await englishMenu(page, 'seed=446&bots=random');
   await page.getByRole('button', {name:'Start Game'}).click();
   const response = page.locator('.decision[data-request="respond"]');
   await expect(response).toBeVisible();
@@ -210,11 +115,11 @@ test('T-027 locked response opens at the locked-card paragraph and returns to th
   await response.getByRole('button', {name:/Take It/i}).click();
   await page.locator('.log-tab').click();
 
-  await expect(page.getByTestId('log-drawer')).toContainText(/Received 0/i);
+  await expect(page.getByTestId('log-drawer')).toContainText(/Received 0 = 0 flipped \+ 0 drawn/i);
 });
 
 test('T-027 Kill Moment opens survival rules while the reveal decision is pending', async ({page}) => {
-  await englishMenu(page, 'seed=4');
+  await englishMenu(page, 'seed=37');
   await page.getByRole('button', {name:'Start Game'}).click();
   await page.locator('.responses').getByRole('button', {name:/Take It/i}).click();
   const save = page.locator('.decision[data-request="save"]');

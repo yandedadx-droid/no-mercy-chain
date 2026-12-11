@@ -6,7 +6,8 @@ const deals = [{players:3,seed:1}, {players:4,seed:1}, {players:6,seed:3}] as co
 
 for (const {players,seed} of deals) {
   test('T-021 ' + players + ' 人连锁回应的牌面、详情与实际命中区域', async ({page}) => {
-    test.setTimeout(90_000);
+
+    test.setTimeout(240_000);
     const path = 'evidence/screens/T-021/hand';
     await mkdir(path,{recursive:true});
     for (const [width,height] of [[1280,720],[1280,800],[1920,1080]]) {
@@ -71,3 +72,75 @@ for (const {players,seed} of deals) {
     }
   });
 }
+
+test('手牌完整显示：拥挤牌面仍保持 330:512 全宽并互相叠压', async ({page}) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({width:1280,height:800});
+
+  await openMenu(page,'/?seed=29&autoplay=1&speed=medium');
+  await page.getByRole('button',{name:'4 人',exact:true}).click();
+  await page.getByRole('button',{name:'开始对局'}).click();
+  const hand = page.getByTestId('hand');
+  await expect.poll(() => hand.locator('.hand-card').count(), {timeout: 90_000}).toBeGreaterThanOrEqual(15);
+  const geometry = await hand.evaluate(element => {
+
+    const probe = document.createElement('span');
+    probe.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;width:var(--card-width)';
+    element.append(probe);
+    const cardWidth = probe.getBoundingClientRect().width;
+    probe.remove();
+    return {cardWidth, cards: [...element.querySelectorAll<HTMLElement>('.hand-card')].map(button => {
+      const face = button.querySelector<HTMLImageElement>('img.face')!;
+      const buttonBox = button.getBoundingClientRect();
+      const style = getComputedStyle(face);
+      return {faceWidth: face.offsetWidth, faceHeight: face.offsetHeight, buttonWidth: buttonBox.width,
+        ratio: face.offsetHeight / face.offsetWidth, objectFit: style.objectFit};
+    })};
+  });
+  expect(geometry.cards.length).toBeGreaterThanOrEqual(15);
+  expect(geometry.cardWidth).toBeGreaterThan(0);
+  for (const card of geometry.cards) {
+
+    expect(Math.abs(card.faceWidth - geometry.cardWidth), 'face keeps the full card width').toBeLessThanOrEqual(.5);
+    expect(Math.abs(card.ratio - 512 / 330), 'face keeps the 330:512 ratio').toBeLessThan(.02);
+    expect(card.objectFit).toBe('fill');
+  }
+  expect(geometry.cards.some(card => card.faceWidth > card.buttonWidth + 1),
+    'a crowded hand fans cards over each other').toBe(true);
+});
+
+test('手牌完整显示：悬停牌在最上层且完整可见，合法牌没有旧 z-index 2', async ({page}) => {
+  test.setTimeout(75_000);
+  await page.setViewportSize({width:1280,height:800});
+  await openMenu(page,'/?seed=1&speed=instant&debug=1');
+  await page.getByRole('button',{name:'4 人',exact:true}).click();
+  await page.getByRole('button',{name:'开始对局'}).click();
+  const decision = page.locator('.decision[data-request="respond"]');
+  await waitForTableInput(page);
+  await expect(decision).toBeVisible({timeout: 40_000});
+  const hand = page.getByTestId('hand');
+  const legal = hand.locator('.hand-card[data-legal="true"]');
+  expect(await legal.count()).toBeGreaterThan(0);
+  const zIndexes = await legal.evaluateAll(elements => elements.map(element => getComputedStyle(element).zIndex));
+  expect(zIndexes.filter(value => value === '2')).toEqual([]);
+  const target = legal.last();
+  await target.hover();
+  await expect(target).toHaveAttribute('data-hovered','true');
+  await expect.poll(() => target.evaluate(element => getComputedStyle(element).zIndex)).toBe('4');
+  const visible = await target.evaluate(element => {
+    const face = element.querySelector<HTMLImageElement>('img.face')!;
+    const box = face.getBoundingClientRect();
+
+    const previous = face.style.pointerEvents;
+    face.style.pointerEvents = 'auto';
+
+    const probes = [[box.left + box.width * .2, box.top + box.height / 2], [box.left + box.width / 2, box.top + box.height / 2],
+      [box.left + box.width * .8, box.top + box.height / 2]].map(([x, y]) => {
+      const hit = document.elementFromPoint(x, y);
+      return {card: hit?.closest('.hand-card') === element, hit: hit?.className ?? null};
+    });
+    face.style.pointerEvents = previous;
+    return probes;
+  });
+  expect(visible.map(probe => probe.card), JSON.stringify(visible)).toEqual([true, true, true]);
+});

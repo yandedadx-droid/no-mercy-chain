@@ -60,11 +60,13 @@ export async function assertTableAgreement(page: Page) {
         return [button.querySelector('b')?.textContent,preview].join('/');
       }),[...labels],'回应按钮及预览');
     } else if (request?.type === 'color') {
-      report([...document.querySelectorAll<HTMLElement>('.decision [data-color]')].map(b => [b.dataset.color,b.lastChild?.textContent]),
+
+      report([...document.querySelectorAll<HTMLElement>('.decision [data-color]')].map(b => [b.dataset.color,b.querySelector('b')?.textContent]),
         request.options.map(o => [o.key,o.label]),'选色按钮');
     } else if (request?.type === 'save' || request?.type === 'confirm' || request?.type === 'target') {
+
       report([...document.querySelectorAll('.decision .choices button')].map(b => b.firstChild?.textContent),
-        request.options.map(o => o.label),'自救、确认或目标按钮');
+        request.options.map(o => o.label.replace(/电脑 (\d+)/g, 'Robot $1')),'自救、确认或目标按钮');
     }
     const hand = [...document.querySelectorAll<HTMLElement>('.hand .hand-card')];
     const ids = {get(buttons: HTMLElement[]) {
@@ -77,10 +79,14 @@ export async function assertTableAgreement(page: Page) {
     const eligible = new Set<number>();
     if (request?.type === 'play' || request?.type === 'respond') {
       const staged = decision?.dataset.carryMain;
+
+      if (staged !== undefined && request.options.some(option => option.cardId === Number(staged))) {
+        eligible.add(Number(staged));
+      }
       for (const option of request.options) {
         if (staged === undefined && option.cardId !== null) eligible.add(option.cardId);
-        if (staged !== undefined && option.cardId === Number(staged)) {
-          eligible.add(option.carryId ?? Number(staged));
+        if (staged !== undefined && option.cardId === Number(staged) && option.carryId !== null) {
+          eligible.add(option.carryId);
         }
       }
     } else if (request?.type === 'save') {

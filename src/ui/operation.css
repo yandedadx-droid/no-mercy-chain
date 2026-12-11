@@ -99,9 +99,6 @@ fieldset.controls.operation-controls .responses button {
 }
 fieldset.controls.operation-controls .responses button[data-take] {
   order: -1;
-  position: sticky;
-  top: 0;
-  z-index: 2;
   min-height: 58px;
   padding: 8px 9px 20px;
   background: var(--lemon);
@@ -155,8 +152,17 @@ fieldset.controls.operation-controls .responses small:empty { display: none; }
 .list-actions { display: flex; gap: 6px; }
 .list-actions button { flex: 1; }
 .order-sequence { margin: 0; padding-left: 1.2em; font-size: .8rem; line-height: 1.35; }
-fieldset.controls.operation-controls .reserved-cards { max-width: 100%; padding: 4px; border: 1px dashed var(--muted); }
-fieldset.controls.operation-controls .reserved-cards button { flex: 0 0 34px; }
+
+fieldset.controls.operation-controls .reserved-cards {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+  max-width: 100%;
+  padding: 4px;
+  border: 1px dashed var(--muted);
+}
+fieldset.controls.operation-controls .reserved-cards button { flex: 0 0 34px; height: auto; }
 fieldset.controls.operation-controls .reserved-cards .face { width: 100%; height: auto; }
 
 .operation-detail {

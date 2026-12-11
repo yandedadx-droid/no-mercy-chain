@@ -6,9 +6,10 @@ test.beforeEach(async ({page}) => observeLog(page));
 
 for (const players of [3, 4, 6]) {
   test(`G-01 菜单开 ${players} 人局，每人十张牌和一枚硬币`, async ({page}) => {
+    await openMenu(page, '/?seed=100&speed=instant');
+
     await page.clock.install({time: new Date('2026-01-01T00:00:00Z')});
     await page.clock.pauseAt(new Date('2026-01-01T00:01:00Z'));
-    await openMenu(page, '/?seed=100&speed=instant');
     await page.getByRole('button', {name: players + ' 人', exact: true}).click();
     await page.getByRole('button', {name: '开始对局'}).click();
     const facts = page.locator('.opponent .seat-facts');
@@ -23,7 +24,7 @@ for (const players of [3, 4, 6]) {
   });
 }
 
-test('G-10 灰牌说明不匹配的原因，双击无效牌提示后仍能打出合法牌', async ({page}) => {
+test('G-10 灰牌说明不匹配的原因，悬停无效牌提示后仍能打出合法牌', async ({page}) => {
   await openMenu(page, '/?seed=100&speed=instant');
   await page.getByRole('button', {name: '开始对局'}).click();
   const decision = page.locator('.decision[data-request="play"]');
@@ -31,24 +32,25 @@ test('G-10 灰牌说明不匹配的原因，双击无效牌提示后仍能打出
   const hand = page.getByTestId('hand');
   const illegal = hand.locator('button[data-legal="false"]').first();
   await illegal.hover();
-  await illegal.click();
   const detail = page.getByRole('dialog', {name: /详情$/});
   await expect(detail).toBeVisible();
   await expect(detail).toContainText('需要同色、同数字或同符号');
-  await illegal.dblclick();
   await expect(detail).toContainText('现在不能出牌');
+
+  await illegal.click();
+  await expect(illegal).toHaveAttribute('data-shake','true');
+  await expect(detail).toHaveCount(0);
   await expect(hand.locator('[aria-pressed="true"]')).toHaveCount(0);
-  const confirm = decision.getByRole('button', {name: '确认出牌'});
-  await expect(confirm).toBeDisabled();
+  await expect(page.getByRole('button', {name: '确认出牌'})).toHaveCount(0);
   await hand.getByRole('button', {name: '红 5', exact: true}).click();
-  await confirm.click();
   await expect.poll(() => logCount(page,'你 打出 红 5',false)).toBeGreaterThan(0);
 });
 
 test('G-14 连续重开三次后只有一个对局、一个节拍计时器及一个牌桌订阅', async ({page}) => {
+  await openMenu(page, '/?debug=1&autoplay=1&speed=instant&seed=7');
+
   await page.clock.install({time: new Date('2026-01-01T00:00:00Z')});
   await page.clock.pauseAt(new Date('2026-01-01T00:01:00Z'));
-  await openMenu(page, '/?debug=1&autoplay=1&speed=instant&seed=7');
   const counts = () => page.evaluate(() => window.gameResourceCounts?.());
   const openPause = page.getByRole('button', {name: '暂停', exact: true});
   await page.getByRole('button', {name: '开始对局'}).click();

@@ -72,25 +72,36 @@ test('T-021 不能出的牌单击摇动但不打出，悬停说明原因', async
 });
 
 for (const carried of [true,false]) {
-  test('T-021 黑牌单击选中后' + (carried ? '点带牌出牌' : '再点一次单出并选颜色'), async ({page}) => {
+  test('T-021 黑牌' + (carried ? '单击选中后点带牌出牌' : '没有带牌时一次点击单出并选颜色'), async ({page}) => {
+    if (carried) {
+
+      const hand = await start(page, 148);
+      await hand.getByRole('button',{name:'绿 9',exact:true}).click();
+      await played(page,'绿 9').toBe(1);
+      await expect(page.locator('.decision[data-request="play"]')).toBeVisible();
+      const black = hand.getByRole('button',{name:'黑 +6',exact:true}).first();
+      await black.click();
+      await expect(page.locator('.decision')).toHaveAttribute('data-carry-main',(await black.getAttribute('data-card-id'))!);
+      await assertTableAgreement(page);
+      await hand.getByRole('button',{name:'蓝 0',exact:true}).first().click();
+      await played(page,'黑 +6，带 蓝 0').toBe(1);
+      await expect(page.getByRole('button',{name:'发动决斗'})).toBeVisible();
+      return;
+    }
     const hand = await start(page);
     await hand.getByRole('button',{name:'红 5',exact:true}).click();
     await played(page,'红 5').toBe(1);
     await expect(page.locator('.decision[data-request="play"]')).toBeVisible();
     const eye = hand.getByRole('button',{name:'死亡之眼',exact:true}).first();
+
     await eye.click();
-    await expect(page.locator('.decision')).toHaveAttribute('data-carry-main',(await eye.getAttribute('data-card-id'))!);
+    await expect(page.locator('.decision')).not.toHaveAttribute('data-carry-main');
+    await expect(page.locator('.decision[data-request="color"]')).toBeVisible();
+    await played(page,'死亡之眼').toBe(1);
+    await page.getByRole('button',{name:'蓝色',exact:true}).click();
+    await expect.poll(() => logCount(page,'你 指定蓝色')).toBe(1);
+
     await assertTableAgreement(page);
-    if (carried) {
-      await hand.getByRole('button',{name:'蓝 0',exact:true}).first().click();
-      await played(page,'死亡之眼，带 蓝 0').toBe(1);
-      await expect(page.getByRole('button',{name:'发动决斗'})).toBeVisible();
-    } else {
-      await eye.click();
-      await played(page,'死亡之眼').toBe(1);
-      await page.getByRole('button',{name:'蓝色',exact:true}).click();
-      await expect.poll(() => logCount(page,'你 指定蓝色')).toBe(1);
-    }
   });
 }
 
@@ -229,7 +240,7 @@ test('T-024 单击后的第一帧从实体牌飞向弃牌堆', async ({page}) =>
 });
 
 test('T-027/09 快过后在原位置连点两次保留本人回应和硬币',async ({page}) => {
-  await openMenu(page,'/?seed=35&speed=medium&debug=1');
+  await openMenu(page,'/?seed=116&speed=medium&debug=1');
   await page.getByRole('button',{name:'开始对局'}).click();
   const skip = page.getByRole('button',{name:'快过当前演出'});
   await expect(skip).toBeVisible();
@@ -248,7 +259,7 @@ test('T-027/09 快过后在原位置连点两次保留本人回应和硬币',asy
 });
 
 test('T-027/09 跳过演出仍需本人选择两种合法救命方式',async ({page}) => {
-  await openMenu(page,'/?seed=28&speed=medium&debug=1');
+  await openMenu(page,'/?seed=1567&speed=medium&debug=1');
   await page.getByRole('button',{name:'开始对局'}).click();
   const skip = page.getByRole('button',{name:'快过当前演出'});
   const take = page.locator('.responses [data-option-key="take"]');

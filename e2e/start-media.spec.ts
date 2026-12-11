@@ -295,7 +295,7 @@ test('switching skins clears incompatible fixed backgrounds in the menu and at t
 });
 
 for (const skin of ['comic', 'vintage'] as const) {
-  for (const [outcome, seed] of [['victory', 8], ['defeat', 110]] as const) {
+  for (const [outcome, seed] of [['victory', 1], ['defeat', 110]] as const) {
     test(`G-12 ${skin} reserves the festive result art for victory (${outcome})`, async ({page}) => {
       const festive = /\/backgrounds\/key\/(comic|vintage)-6\.webp$/;
       const requests: string[] = [];

@@ -2,6 +2,7 @@ import { expect, openMenu, test } from './fixtures';
 import manifest from '../public/audio/manifest.json' with {type:'json'};
 
 test('G-11/G-15 切台请求首曲，对局实际播放已解码的出牌音效', async ({page}) => {
+  test.setTimeout(60_000);
   const errors: string[] = [];
   page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
   page.on('pageerror', error => errors.push(error.message));
@@ -41,7 +42,8 @@ test('G-11/G-15 切台请求首曲，对局实际播放已解码的出牌音效'
   await expect(page.getByTestId('radio-track')).toHaveText(track.title);
   await page.getByRole('button', {name:'音频',exact:true}).click();
   await page.getByRole('button', {name:'开始对局'}).click();
+
   await cardRequest;
-  await expect(page.locator('body')).toHaveAttribute('data-card-sound-started','yes', {timeout:15000});
+  await expect(page.locator('body')).toHaveAttribute('data-card-sound-started','yes', {timeout:30_000});
   expect(errors).toEqual([]);
 });

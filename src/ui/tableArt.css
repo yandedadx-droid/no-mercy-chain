@@ -413,6 +413,8 @@ fieldset.controls.operation-controls .decision:not([data-request]) .decision-act
 
 .board-grid aside .coin-pools { position: static; z-index: auto; background: transparent; }
 
+.polygon-table .table-center .chain:has(.chain-flags span) { zoom: .70; }
+
 .table-page .hand-card::after {
   opacity: .38;
   background-position: calc((1 - var(--light-x, .5)) * 100%) calc((1 - var(--light-y, .5)) * 100%);

@@ -1,74 +1,87 @@
-import { cardImageKey, type PlayerView } from '../../app';
-import { type Opening, type TutorialScript } from './scenario';
+import { cardImageKey } from '../../app';
+import type { Card } from '../../app';
+import { chapterAt, tutorialChapters, type ChapterId, type PracticeId } from './chapters';
+import type { PracticeScene, TutorialScript } from './scenario';
 
 export { loadTutorial, type TutorialScript } from './scenario';
-export type TutorialStep = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
+
+export type TutorialFeedback = 'none' | 'wrong' | 'done';
+export type KillPhase = 'take' | 'save' | 'done';
+
 export interface TutorialState {
-  step: TutorialStep;
-  view: PlayerView;
-  selectedId: number | null;
-  choosingCarry: boolean;
-  saving: boolean;
-  opening: Opening;
+  chapter: ChapterId;
+  completed: readonly ChapterId[];
+  feedback: TutorialFeedback;
+  wrongFace: string | null;
+  killPhase: KillPhase;
 }
+
 export type TutorialAction =
-  | { type: 'inspect' | 'play' | 'carry'; cardId: number }
-  | { type: 'next' | 'take' | 'reveal' | 'replay' };
+  | { type: 'go'; chapter: number }
+  | { type: 'prev' | 'next' }
+  | { type: 'practice'; cardId: number }
+  | { type: 'take' | 'reveal' };
 
-export function initialTutorial(script: TutorialScript): TutorialState {
-  return { step: 1, view: script.r2.opening, opening: 'r2', selectedId: null, choosingCarry: false, saving: false };
+export function initialTutorial(): TutorialState {
+  return {chapter: 1, completed: [], feedback: 'none', wrongFace: null, killPhase: 'take'};
 }
 
-export function tutorialPlayable(state: TutorialState): readonly number[] {
-  let faces: readonly string[] = [];
-  switch (state.step) {
-    case 3: faces = ['r2', 'b5']; break;
-    case 4: faces = state.choosingCarry ? ['g3'] : ['w-d6']; break;
-    case 5: faces = ['y-d2']; break;
-    case 6: faces = ['b-dodge']; break;
-    case 7: if (state.saving) faces = ['w-deatheye']; break;
-  }
-  return state.view.hand.filter(card => faces.includes(cardImageKey(card))).map(card => card.id);
+function chapterId(value: number): ChapterId {
+  return chapterAt(value).id;
+}
+
+function go(state: TutorialState, chapter: ChapterId): TutorialState {
+  const done = state.completed.includes(chapter);
+  return {
+    ...state, chapter, feedback: 'none', wrongFace: null,
+    killPhase: chapter === 15 ? (done ? 'done' : 'take') : 'take',
+  };
+}
+
+export function practiceScene(script: TutorialScript, practice: PracticeId | undefined): PracticeScene | null {
+  return practice === 'draw' || practice === 'counter' || practice === 'dodge' ? script[practice] : null;
+}
+
+export function tutorialPlayable(state: TutorialState, script: TutorialScript): readonly number[] {
+  return practiceScene(script, chapterAt(state.chapter).practice)?.legal ?? [];
 }
 
 export function advanceTutorial(script: TutorialScript, state: TutorialState, action: TutorialAction): TutorialState {
-  const route = script[state.opening];
-  const next = (step: TutorialStep, view = state.view): TutorialState =>
-    ({ ...state, step, view, selectedId: null, choosingCarry: false, saving: false });
-
   switch (action.type) {
+    case 'go':
+      return go(state, chapterId(action.chapter));
+    case 'prev':
+      return go(state, chapterId(state.chapter - 1));
     case 'next':
-      switch (state.step) {
-        case 1: return next(2);
-        case 8: return next(9);
-        case 9: return next(10);
-        default: return state;
+      return go(state, chapterId(state.chapter + 1));
+    case 'practice': {
+      const scene = practiceScene(script, chapterAt(state.chapter).practice);
+      if (!scene || state.completed.includes(state.chapter)) return state;
+      const picked = scene.view.hand.find(card => card.id === action.cardId);
+      if (scene.legal.includes(action.cardId)) {
+        return {
+          ...state, feedback: 'done', wrongFace: null,
+          completed: [...state.completed, state.chapter].sort((a, b) => a - b) as ChapterId[],
+        };
       }
-    case 'inspect':
-      if (state.step < 2 || state.step > 7 || state.choosingCarry || state.saving ||
-        !state.view.hand.some(card => card.id === action.cardId)) return state;
-      return { ...state, step: state.step === 2 ? 3 : state.step, selectedId: action.cardId };
-    case 'play': {
-      if (state.choosingCarry || !tutorialPlayable(state).includes(action.cardId)) return state;
-      switch (state.step) {
-        case 3: {
-          const card = state.view.hand.find(item => item.id === action.cardId)!;
-          const opening = cardImageKey(card) === 'r2' ? 'r2' : 'b5';
-          return { ...next(4, script[opening].wild), opening };
-        }
-        case 4: return { ...state, choosingCarry: true, selectedId: action.cardId };
-        case 5: return next(6, route.lock);
-        case 6: return next(7, route.take);
-        default: return state;
-      }
+      return {...state, feedback: 'wrong', wrongFace: picked ? cardImageKey(picked as Card) : null};
     }
-    case 'carry':
-      return state.choosingCarry && tutorialPlayable(state).includes(action.cardId) ? next(5, route.raise) : state;
     case 'take':
-      return state.step === 7 && !state.saving ? { ...next(7, route.save), saving: true } : state;
+      return state.chapter === 15 && state.killPhase === 'take'
+        ? {...state, killPhase: 'save', feedback: 'none', wrongFace: null}
+        : state;
     case 'reveal':
-      return state.saving ? next(8, route.settled) : state;
-    case 'replay':
-      return state.step === 10 ? initialTutorial(script) : state;
+      return state.chapter === 15 && state.killPhase === 'save'
+        ? {
+          ...state, killPhase: 'done', feedback: 'done', wrongFace: null,
+          completed: [...state.completed, 15].sort((a, b) => a - b) as ChapterId[],
+        }
+        : state;
   }
 }
+
+export function killView(script: TutorialScript, phase: KillPhase) {
+  return phase === 'take' ? script.kill.take : phase === 'save' ? script.kill.save : script.kill.done;
+}
+
+export const chapterCount = tutorialChapters.length;

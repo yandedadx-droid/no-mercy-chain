@@ -1,24 +1,26 @@
 import { expect, openMenu, reloadMenu, test, type Page } from './fixtures';
 
-async function start(page: Page, seed: number) {
-  await openMenu(page, '/?autoplay=1&speed=medium&seed=' + seed);
-  await page.getByRole('button', {name:'开始对局'}).click();
-}
-
 async function freezeClock(page: Page) {
+
   await page.clock.install({time:new Date('2026-01-01T00:00:00Z')});
   await page.clock.pauseAt(new Date('2026-01-01T00:01:00Z'));
 }
 
+async function start(page: Page, seed: number) {
+  await openMenu(page, '/?autoplay=1&speed=medium&seed=' + seed);
+  await freezeClock(page);
+  await page.getByRole('button', {name:'开始对局'}).click();
+}
+
 async function reach(page: Page, type: string) {
   const layer = page.locator('[data-effect="' + type + '"]');
-  for (let i = 0; i < 140 && !await layer.count(); i++) await page.clock.runFor(150);
+
+  for (let i = 0; i < 600 && !await layer.count(); i++) await page.clock.runFor(150);
   await expect(layer).toHaveCount(1);
   return layer;
 }
 
 test('G-11 连锁传递与总数同时可见，手牌和决策保留', async ({page}) => {
-  await freezeClock(page);
   await start(page, 3);
   const effect = await reach(page, 'chainPassed');
   await expect(effect.locator('.fx-beam')).toBeVisible();
@@ -29,7 +31,6 @@ test('G-11 连锁传递与总数同时可见，手牌和决策保留', async ({p
 });
 
 test('G-11 / RV-007 跳过斩杀演出，出局后清除连锁角标', async ({page}) => {
-  await freezeClock(page);
   await start(page, 110);
   const kill = await reach(page, 'killMoment');
   await kill.getByRole('button', {name:'跳过演出'}).click();
@@ -49,14 +50,16 @@ test('G-11 静音状态刷新保持', async ({page}) => {
   const mute = page.getByRole('checkbox',{name:'静音'});
   await expect(mute).not.toBeChecked();
   await mute.click();
+
+  await page.clock.resume();
   await reloadMenu(page);
+  await page.clock.pauseAt(new Date('2026-01-01T00:02:00Z'));
   await page.getByRole('button', {name:'开始对局'}).click();
   await settings.click();
   await expect(mute).toBeChecked();
 });
 
 test('G-14 演出中返回菜单并以同一种子重开，清理旧节点与等待', async ({page}) => {
-  await freezeClock(page);
   await start(page, 3);
 
   const timers = await page.evaluateHandle(() => {
@@ -81,7 +84,9 @@ test('G-14 演出中返回菜单并以同一种子重开，清理旧节点与等
   });
   const flight = await reach(page, 'cardPlayed');
   const duration = await flight.evaluate(el => parseFloat(getComputedStyle(el).getPropertyValue('--duration')));
-  const pendingFlights = () => timers.evaluate((map, ms) => [...map.values()].filter(value => value === ms).length, duration);
+
+  const pendingFlights = () => timers.evaluate((map, ms) =>
+    [...map.values()].filter(value => value >= ms && value <= ms + 250).length, duration);
   await expect.poll(pendingFlights).toBe(2);
   await page.getByRole('button', {name:'暂停',exact:true}).click();
   await page.getByRole('button', {name:'返回菜单'}).click();

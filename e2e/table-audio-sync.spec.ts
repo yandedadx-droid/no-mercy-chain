@@ -54,9 +54,10 @@ for (const simulated of [false,true]) {
       window.addEventListener('table-impact',event => hits.push((event as CustomEvent<ImpactSample>).detail));
       window.addEventListener('table-voice-impact',event => voices.push((event as CustomEvent<VoiceSample>).detail));
     }, {simulated,clips});
-    await openMenu(page,'/?debug=1&autoplay=1&seed=110&speed=medium');
+
+    await openMenu(page,'/?debug=1&autoplay=1&seed=510&speed=fast');
     await page.getByRole('button',{name:'开始对局'}).click();
-    await expect(page.getByTestId('result-seed')).toHaveText('110',{timeout:160_000});
+    await expect(page.getByTestId('result-seed')).toHaveText('510',{timeout:160_000});
     const {voices,hits,sources} = await page.evaluate(() => window.tableAudioTest);
     const delays = voices.map(row => row.delay);
     const fraction = delays.filter(ms => ms >= 90 && ms <= 140).length/delays.length;

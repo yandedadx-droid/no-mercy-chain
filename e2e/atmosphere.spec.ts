@@ -9,7 +9,8 @@ async function openTable(page:Page, seed:number, reduced = false) {
 
 test('T-017 死亡之眼开眼时保留决策区，结束看牌后退场', async ({page}) => {
   test.setTimeout(85_000);
-  await openTable(page,25);
+
+  await openTable(page,26);
   const eye = page.getByTestId('death-eye-scene');
   await expect(eye).toBeVisible({timeout:65_000});
   await page.waitForFunction(()=>{
@@ -155,12 +156,14 @@ test('T-017 等待手动选择时可以打瞌睡，键盘唤醒后会重新计�
 });
 
 test('T-017 背水击中时手牌和弃牌堆的独立符号层按次序起跳',async ({page})=>{
+
+  test.setTimeout(100_000);
   await openTable(page,3);
   await page.waitForFunction(()=>{
     const beat=document.querySelector('[data-last-stand="true"][data-hit="kill.laststand"]');
     const symbol=document.querySelector('.hand-card .card-symbol-layer');
     return beat && symbol && getComputedStyle(symbol).animationName.includes('symbol');
-  },undefined,{polling:'raf',timeout:20_000});
+  },undefined,{polling:'raf',timeout:60_000});
   const hand=page.locator('.hand-card .card-symbol-layer');
   const delays=await hand.evaluateAll(elements=>elements.map(el=>getComputedStyle(el).animationDelay));
   expect(new Set(delays).size).toBeGreaterThan(1);

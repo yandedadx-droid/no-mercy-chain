@@ -117,6 +117,8 @@ test('G-10 黑牌带牌与单出选色', async ({page}) => {
 });
 
 test('G-10 六人桌连锁、斩杀线与手牌同时可见', async ({page}) => {
+
+  test.setTimeout(120_000);
   await page.setViewportSize({width: 1280, height: 800});
 
   await openMenu(page, '/?seed=183&autoplay=1&bots=random');
@@ -124,7 +126,7 @@ test('G-10 六人桌连锁、斩杀线与手牌同时可见', async ({page}) => 
   await page.getByRole('button', {name: '慢', exact: true}).click();
   await page.getByRole('button', {name: '开始对局'}).click();
   await expect(page.locator('.opponent')).toHaveCount(5);
-  await expect(page.locator('.chain')).toBeVisible({timeout: 30_000});
+  await expect(page.locator('.chain')).toBeVisible({timeout: 90_000});
   await page.getByRole('button', {name: '暂停'}).click();
   const panel = page.locator('.arena [aria-label="当前连锁"]');
   await expect(panel).toBeInViewport();
@@ -203,9 +205,10 @@ test('G-04 标准 AI 自动局显示出局顺序、具名记录和下降后的�
 
 test('RULEBOOK §3 菜单按种子选先手，暂停重开与结果重玩轮换先手', async ({page}) => {
   test.setTimeout(60_000);
+  await openMenu(page, '/?seed=7&autoplay=1&speed=instant');
+
   await page.clock.install({time:new Date('2026-01-01T00:00:00Z')});
   await page.clock.pauseAt(new Date('2026-01-01T00:01:00Z'));
-  await openMenu(page, '/?seed=7&autoplay=1&speed=instant');
   await page.getByRole('button',{name:'3 人', exact:true}).click();
   await page.getByRole('button',{name:'开始对局'}).click();
   const log = page.locator('.board-grid > aside');

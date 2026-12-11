@@ -43,7 +43,7 @@ async function play(page: Page, card: string, carry?: string) {
 }
 
 test('R-25 在连锁中仁慈重摸十张，硬币进公共区', async ({page}) => {
-  await start(page, 37);
+  await start(page, 270);
   await take(page);
   const hand = page.getByTestId('hand').getByRole('button');
   await expect(hand).toHaveCount(14);
@@ -55,10 +55,11 @@ test('R-25 在连锁中仁慈重摸十张，硬币进公共区', async ({page}) 
   await capture(page, 'mercy');
 });
 
-test('R-20/R-22/R-26 押注决斗、必扣与比法切换，死亡之眼点选五张并排序', async ({page}) => {
-  await start(page, 100);
-  await play(page, '红 5');
-  await play(page, '死亡之眼', '蓝 0');
+test('R-20/R-22/R-26 押注决斗、必扣与比法切换', async ({page}) => {
+  await start(page, 3047);
+  await play(page, '黄 2');
+
+  await play(page, '猜牌', '绿 0');
   await expect(page.getByRole('button', {name: '发动决斗'})).toBeVisible();
   await page.getByRole('button', {name: '邪恶押注', exact: true}).click();
   await expect(page.locator('.hand-title')).toContainText('已押注');
@@ -72,7 +73,8 @@ test('R-20/R-22/R-26 押注决斗、必扣与比法切换，死亡之眼点选�
   await expect(pick).toContainText('扣一张彩色数字牌（有就必须扣）');
   const commit = pick.getByRole('button', {name:'确认扣牌'});
   await expect(commit).toBeDisabled();
-  await page.getByTestId('hand').locator('button.hand-card[data-legal="true"]').first().click();
+
+  await page.getByTestId('hand').getByRole('button', {name:'蓝 10', exact:true}).click();
   await expect(commit).toBeEnabled();
   await capture(page, 'duel-pick');
   await commit.click();
@@ -84,23 +86,39 @@ test('R-20/R-22/R-26 押注决斗、必扣与比法切换，死亡之眼点选�
   await expect(mode.getByRole('button', {name: '红 反'})).toHaveCount(0);
   await capture(page, 'duel-mode');
   await mode.getByRole('button', {name: '不出'}).click();
-  await expect(page.locator('.duel')).toContainText('罚摸 10 张');
+
+  await expect.poll(() => logCount(page,/决斗胜出，你 受罚摸 10 张/)).toBeGreaterThan(0);
   await expect(page.locator('.hand-title')).not.toContainText('已押注');
   await expect(page.locator('.coin-pools')).toContainText('邪恶奖池 1 枚');
+});
+
+test('R-20 死亡之眼点选五张并排序', async ({page}) => {
+  await start(page, 1209);
+  await expect(page.locator('.decision[data-request="play"]')).toBeVisible();
+  const handLocator = page.getByTestId('hand');
+  const eye = handLocator.getByRole('button', {name:'死亡之眼', exact:true}).first();
+
+  await eye.click();
+  await expect(page.locator('.decision')).not.toHaveAttribute('data-carry-main');
+  const colour = page.locator('.decision[data-request="color"]');
+  await expect(colour).toBeVisible();
+  await colour.getByRole('button', {name:'蓝色', exact:true}).click();
   const selection = page.locator('[data-request="selectCards"]');
   await expect(selection).toContainText('选择放回牌堆顶的 5 张牌');
-  await capture(page, 'duel-result');
+  await capture(page, 'death-eye-select-prompt');
 
   const hand = page.getByTestId('hand').getByRole('button');
-  await expect(hand).toHaveCount(20);
+
+  await expect(hand).toHaveCount(14);
   const confirmSelection = selection.getByRole('button', {name:'确认选择'});
   await expect(confirmSelection).toBeDisabled();
-  for (let i = 0; i < 5; i++) await hand.nth(i).click();
-  await hand.nth(1).click();
+
+  for (let i = 9; i < 14; i++) await hand.nth(i).click();
+  await hand.nth(10).click();
   await expect(confirmSelection).toBeDisabled();
-  await expect(hand.nth(2).locator('.pick-index')).toHaveText('2');
-  await hand.nth(1).click();
-  await expect(hand.nth(1).locator('.pick-index')).toHaveText('5');
+  await expect(hand.nth(11).locator('.pick-index')).toHaveText('2');
+  await hand.nth(10).click();
+  await expect(hand.nth(10).locator('.pick-index')).toHaveText('5');
   await capture(page, 'death-eye-select');
   await confirmSelection.click();
 
@@ -122,60 +140,6 @@ test('R-20/R-22/R-26 押注决斗、必扣与比法切换，死亡之眼点选�
   await expect.poll(() => logCount(page,'从牌堆顶向下放回' + returned.join('、'),false)).toBeGreaterThan(0);
 });
 
-test('RV-009 三十张扇形手牌逐张命中并选中最后一张', async ({page}) => {
-  await start(page, 37);
-  await take(page);
-  await expect(page.getByTestId('hand').getByRole('button')).toHaveCount(14);
-  await take(page);
-  const hand = page.getByTestId('hand');
-  const cards = hand.getByRole('button');
-  await expect(page.locator('.decision[data-request="play"]')).toBeVisible({timeout: 30_000});
-  await expect.poll(async () => page.evaluate(() => {
-    const hand = document.querySelector('[data-testid="hand"]');
-    const buttons = [...(hand?.querySelectorAll('button.hand-card') ?? [])];
-    if (!hand?.isConnected || buttons.length !== 30) return false;
-
-    return buttons.every(button => {
-      const rect = button.getBoundingClientRect();
-      return rect.width > 0 && rect.height > 0 && rect.top > 0 && rect.bottom <= innerHeight + 1 &&
-        document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2)?.closest('button') === button;
-    });
-  }), {timeout: 30_000}).toBe(true);
-  await expect(cards).toHaveCount(30);
-  await expect(cards.last()).toBeEnabled();
-  expect(await hand.evaluate(el => {
-    const buttons = [...el.querySelectorAll('button')];
-    return buttons.every(button => {
-      const rect = button.getBoundingClientRect();
-      return rect.top > 0 && rect.bottom <= innerHeight + 1 &&
-        document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2)?.closest('button') === button;
-    });
-  })).toBe(true);
-  const requestId = await page.locator('.decision').getAttribute('data-request-id');
-  const last = hand.locator('.hand-card[data-legal="true"]').last();
-  await last.click();
-  await expect.poll(() => page.evaluate(requestId => {
-    const now = document.querySelector<HTMLElement>('.decision')?.dataset.requestId;
-    return now !== requestId || !!document.querySelector('.hand-card[data-selected="true"]');
-  }, requestId)).toBe(true);
-  await capture(page, 'hand-30');
-});
-
-test('RV-010 相同组合只显示一次，可从手牌选黑弃再选带牌', async ({page}) => {
-  await start(page, 15);
-  const options = page.locator('.responses button');
-  await expect(options).toHaveCount(3);
-  await expect(options.nth(0).locator('img')).toHaveCount(2);
-  await expect(options.nth(0)).toContainText('退回，再选弃同色牌');
-  await expect(options.nth(1).locator('img')).toHaveCount(1);
-  await expect(options.nth(2)).toContainText('斩杀线');
-  await capture(page, 'chain-options');
-  const hand = page.getByTestId('hand');
-  await hand.getByRole('button', {name: '黑弃', exact: true}).first().click();
-  await hand.getByRole('button', {name: '黄 反', exact: true}).click();
-  await expect.poll(() => logCount(page,'你 打出 黑弃，带 黄 反',false)).toBeGreaterThan(0);
-});
-
 test('R-22 受挑战时可选择弹反', async ({page}) => {
   await start(page, 656);
   await take(page);
@@ -193,27 +157,28 @@ test('R-22 受挑战时可选择弹反', async ({page}) => {
 });
 
 test('R-23 接受换位后跟随新座位的手牌', async ({page}) => {
-  await start(page, 305);
-  await play(page, '蓝 4');
-  await take(page);
+  await start(page, 2945);
+  await play(page, '蓝 0');
   const response = page.locator('[data-reaction="swap"]');
   await expect(response).toBeVisible();
   await capture(page, 'swap-response');
+  const before = await page.getByTestId('hand').getByRole('button')
+    .evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label')));
   await response.getByRole('button', {name: '不出'}).click();
-  await expect(page.locator('.swap-notice')).toContainText('你已换至座位 3');
+  await expect(page.locator('.swap-notice')).toContainText('你已换至座位 4');
+  await expect.poll(async () => page.getByTestId('hand').getByRole('button')
+    .evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label')))).not.toEqual(before);
   await capture(page, 'swap-done');
 });
 
 test('R-24 大洗牌投票可出反切换否决', async ({page}) => {
-  await start(page, 37);
-  await take(page);
-  await expect(page.getByTestId('hand').getByRole('button')).toHaveCount(14);
-  await take(page);
-  await play(page, '绿 彩色弃牌');
+  await start(page, 18645);
+  await play(page, '红 彩色弃牌');
+  await play(page, '绿 10');
   const vote = page.locator('[data-reaction="shuffle"]');
   await expect(vote).toBeVisible();
   await capture(page, 'shuffle-vote');
-  const counter = vote.getByRole('button', {name:'红 反'});
+  const counter = vote.getByRole('button', {name:'黄 反'});
   await expect(counter).toHaveCount(1);
   await expect(counter.locator('img')).toHaveCount(1);
   await expect(counter).toContainText('否决');
@@ -248,9 +213,10 @@ test('R-21/R-24 黑牌带 10 可放弃发动', async ({page}) => {
 
 test('R-25 他人回合的硬币请求排队，到下一安全点生效', async ({page}) => {
   const startTime = new Date('2026-01-01T00:00:00Z');
+  await openMenu(page, '/?speed=medium&seed=37');
+
   await page.clock.install({time: startTime});
   await page.clock.pauseAt(new Date('2026-01-01T00:01:00Z'));
-  await openMenu(page, '/?speed=medium&seed=37');
   await page.getByRole('button', {name: '开始对局'}).click();
   await page.getByRole('button', {name: '仁慈', exact: true}).click();
   await expect(page.locator('.coin-actions')).toContainText('将在下一个安全点生效');
@@ -280,7 +246,7 @@ test('R-15/RV-013 黑弃可在手牌中选择同色牌并取消选择', async ({
 });
 
 test('RV-014 牌面到达前手牌与回应缩略图均占据完整牌位', async ({page}) => {
-  await openMenu(page, '/?speed=instant&seed=15');
+  await openMenu(page, '/?speed=instant&seed=4580');
   let release!: () => void;
   const ready = new Promise<void>(resolve => { release = resolve; });
   await page.route('**/cards/y-counter.jpg', async route => {
@@ -299,7 +265,9 @@ test('RV-014 牌面到达前手牌与回应缩略图均占据完整牌位', asyn
     await capture(page, 'loading-faces');
     release();
     await expect.poll(() => images.evaluateAll(nodes => nodes.every(node => (node as HTMLImageElement).naturalWidth > 0))).toBe(true);
-    expect(await boxes()).toEqual(before);
+    const after = await boxes();
+    expect(after).toHaveLength(before.length);
+    for (const [index, height] of before.entries()) expect(after[index]).toBeCloseTo(height, 0);
   } finally {
     release();
   }

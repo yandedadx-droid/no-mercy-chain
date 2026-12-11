@@ -14,6 +14,17 @@ A single-player chain-stacking card game against robot opponents, in the browser
 - **画面**：正多边形牌桌（亚克力 / 实木），中央状态表盘，换色光波，特殊牌专属特效，斩杀时刻漫画集中线；漫画与上海复古两套皮肤。
 - **音乐**：7 个原创电台（含欢乐派对电台 Wild Card Party），程序合成；“音乐跟随战况”可调，连锁越长越快、鼓点越重。
 
+## 下载（Windows x64）
+
+到 [Releases](https://github.com/yandedadx-droid/no-mercy-chain/releases) 下载：
+
+- `NoMercyChain-Setup-1.0.0-x64.exe`：安装版
+- `NoMercyChain-1.0.0-win-x64.zip`：免安装版，解压后运行 `No Mercy Chain.exe`
+
+安装包未做代码签名，Windows 可能提示“已保护你的电脑”：点“更多信息 → 仍要运行”。
+
+自己打包：根目录 `npm ci && npm run build`，再到 `desktop/` 运行 `npm ci && npm run dist:win`。
+
 ## 运行
 
 需要 Node.js 20.19+ 或 22.12+。

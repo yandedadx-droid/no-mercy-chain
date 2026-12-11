@@ -5,7 +5,7 @@ const directory = 'evidence/screens/T-036';
 test.beforeAll(() => mkdir(directory, {recursive:true}).then(() => {}));
 
 async function startGame(page: Page, players: 3 | 4 | 5 | 6, material: 'acrylic' | 'wood' = 'acrylic',
-  query = 'speed=instant&seed=23&bots=legacy') {
+  query = 'speed=instant&seed=23&bots=legacy', freeze = false) {
   await page.addInitScript(({material}) => {
     if (!localStorage.getItem('nomercy.preferences')) {
       localStorage.setItem('nomercy.preferences', JSON.stringify({
@@ -19,6 +19,11 @@ async function startGame(page: Page, players: 3 | 4 | 5 | 6, material: 'acrylic'
   }, {material});
   await openMenu(page, '/?' + query);
   await page.getByRole('button', {name:players + ' 人', exact:true}).click();
+
+  if (freeze) {
+    await page.clock.install({time:new Date('2026-01-01T00:00:00Z')});
+    await page.clock.pauseAt(new Date('2026-01-01T00:01:00Z'));
+  }
   await page.getByRole('button', {name:'开始对局'}).click();
   await expect(page.locator('.polygon-table')).toBeVisible();
   await expect(page.getByTestId('hand')).toBeVisible();
@@ -113,9 +118,7 @@ test('T-036 每个 Robot 的手牌是真实牌背半扇，最多 15 张且从不
 test('T-036 斩杀震屏时正多边形与桌面材质纹丝不动', async ({page}) => {
   test.setTimeout(120_000);
   await page.setViewportSize({width:1280, height:800});
-  await page.clock.install({time:new Date('2026-01-01T00:00:00Z')});
-  await page.clock.pauseAt(new Date('2026-01-01T00:01:00Z'));
-  await startGame(page, 4, 'acrylic', 'autoplay=1&speed=medium&seed=541&bots=legacy');
+  await startGame(page, 4, 'acrylic', 'autoplay=1&speed=medium&seed=541&bots=legacy', true);
   const rects = () => page.evaluate(() => {
     const box = (selector: string) => {
       const element = document.querySelector<HTMLElement>(selector);

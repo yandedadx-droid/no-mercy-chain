@@ -1,0 +1,51 @@
+{
+  "name": "no-mercy-chain-desktop",
+  "productName": "No Mercy Chain",
+  "version": "1.0.0",
+  "description": "No Mercy 连锁版 desktop build",
+  "author": "yandedadx-droid",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "prepare-game": "node prepare.mjs",
+    "dist:win": "node prepare.mjs && electron-builder --win --x64 --publish never"
+  },
+  "build": {
+    "appId": "io.github.yandedadx-droid.nomercychain",
+    "productName": "No Mercy Chain",
+    "files": [
+      "main.cjs",
+      "game/**/*"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "artifactName": "NoMercyChain-${version}-win-x64.${ext}",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "NoMercyChain-Setup-${version}-x64.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  }
+}

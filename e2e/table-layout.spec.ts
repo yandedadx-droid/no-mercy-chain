@@ -188,8 +188,8 @@ test('T-027/18 选色按钮与手牌使用同一组形状和短色名', async ({
   await hand.getByRole('button',{name:'红 5',exact:true}).dblclick();
   const eye = hand.getByRole('button',{name:'死亡之眼',exact:true}).first();
   await expect(eye).toHaveAttribute('data-legal','true');
-  await eye.dblclick();
 
+  await eye.click();
   const picker = page.getByRole('dialog').filter({has:page.locator('.colors')});
 
   for (const [color,shape,name] of [['R','●','红'],['G','▲','绿'],['B','■','蓝'],['Y','◆','黄']] as const) {
