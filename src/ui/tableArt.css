@@ -412,3 +412,9 @@ fieldset.controls.operation-controls .decision:not([data-request]) .decision-act
 @media (prefers-reduced-motion: reduce) { .fx-layer[data-effect="eliminated"]::before { animation: none; opacity: .5; } }
 
 .board-grid aside .coin-pools { position: static; z-index: auto; background: transparent; }
+
+.table-page .hand-card::after {
+  opacity: .38;
+  background-position: calc((1 - var(--light-x, .5)) * 100%) calc((1 - var(--light-y, .5)) * 100%);
+}
+.table-page .hand-card[data-hovered]::after { background-position: var(--shine-x, 50%) var(--shine-y, 50%); }

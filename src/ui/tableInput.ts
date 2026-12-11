@@ -6,6 +6,20 @@ export function bindTableInput(root: HTMLElement) {
   let pressed: HTMLButtonElement | null = null;
   let hovered: HTMLButtonElement | null = null;
   let hoverTimer: number | undefined;
+
+  let lightFrame = 0;
+  let lightX = .5;
+  let lightY = .5;
+  function light(event: PointerEvent) {
+    lightX = event.clientX / Math.max(1, innerWidth);
+    lightY = event.clientY / Math.max(1, innerHeight);
+    if (lightFrame) return;
+    lightFrame = requestAnimationFrame(() => {
+      lightFrame = 0;
+      root.style.setProperty('--light-x', lightX.toFixed(3));
+      root.style.setProperty('--light-y', lightY.toFixed(3));
+    });
+  }
   const buttonAt = (event: PointerEvent) => event.target instanceof Element
     ? event.target.closest<HTMLButtonElement>('button:enabled') : null;
   const release = () => {
@@ -40,6 +54,7 @@ export function bindTableInput(root: HTMLElement) {
     leave();
   }
   function move(event: PointerEvent) {
+    light(event);
     if (!hovered?.dataset.hovered || !hovered.classList.contains('hand-card')) return;
     const rect = hovered.getBoundingClientRect();
     hovered.style.setProperty('--shine-x', ((event.clientX - rect.left) / rect.width * 100) + '%');
@@ -56,5 +71,5 @@ export function bindTableInput(root: HTMLElement) {
   window.addEventListener('pointerup', release, options);
   window.addEventListener('pointercancel', release, options);
   window.addEventListener('blur', release, options);
-  return () => {controller.abort(); release(); leave();};
+  return () => {controller.abort(); cancelAnimationFrame(lightFrame); release(); leave();};
 }
