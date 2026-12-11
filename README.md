@@ -35,7 +35,7 @@ npm run dev
 
 ## 资源与许可
 
-- **牌面**：瑞士海报式设计——每张牌一个巨型数字或图标，玻璃角标与类别徽章（攻 ▲ / 守 ⬟ / 控 ◆ / 传说 ★），图标与游戏界面同一套；由 `tools/cards/render_cards.mjs` 原创渲染（`node tools/cards/render_cards.mjs`，需要 Playwright 的 Chromium），不含任何第三方图片。
+- **牌面**：漫画波普风，与游戏界面一致（墨线、网点、斜椭圆、得意黑数字），图标与游戏界面同一套；由 `tools/cards/render_cards.mjs` 原创渲染（`node tools/cards/render_cards.mjs`，需要 Playwright 的 Chromium），不含任何第三方图片。
 - **音乐与音效**：程序合成（`tools/audio/`）；New World Overdrive 电台重编德沃夏克《自新大陆》Largo 主题（公有领域）；Filter Disco 电台采样自作者提供的开源参考音乐。
 - **英文语音**：Kokoro-82M（Apache-2.0）经 kokoro-onnx（MIT）生成。
 - **字体**：得意黑 Smiley Sans、Noto Sans SC，SIL OFL 1.1（`public/fonts/LICENSES/`）。
